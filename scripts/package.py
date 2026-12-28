@@ -21,7 +21,7 @@ for item in git("ls-tree","-rz","HEAD").split(b"\0"):
     f=Path(name)
     if not meta.startswith("100") or f.name.startswith(".env") or f.suffix.lower() not in {
         ".md",".rs",".py",".toml",".lock",".html",".svg",".png",".webp",".pdf",
-        ".csv",".json",".yml",".gitignore",""
+        ".css",".csv",".json",".yml",".gitignore",""
     } or f.name=="SHA256SUMS":
         raise SystemExit("Review file before adding to package: "+name)
     data=git("show","HEAD:"+name)

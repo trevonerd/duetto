@@ -6,7 +6,7 @@ Duetto explores how two producers can edit the same Ableton Live 12 project from
 
 **[Interactive demo](https://trevonerd.github.io/duetto/#demo) · [Read the guide](https://trevonerd.github.io/duetto/#docs-01) · [PDF](Duetto.pdf) · [Offline edition](Duetto-Offline.html)**
 
-> The Pages links require GitHub Pages to be enabled. For offline use download Duetto-Offline.html and open it in a browser.
+> The links above require GitHub Pages to be enabled. To share the complete site offline, run `python3 scripts/share_site.py` from the repository root and send `dist/Duetto-Showcase.zip`.
 
 ![Two simulated Auto Filter controls on Marco and Andrea's Macs](showcase/02-controls.png)
 

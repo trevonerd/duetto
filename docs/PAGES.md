@@ -15,3 +15,7 @@ In the repository's Settings → Pages, choose Deploy from a branch, gh-pages an
 ## Update
 
 Build and check the site. Check out the existing gh-pages branch in a separate clean worktree, copy only the generated files, review deletions and inspect the staged diff. Never merge main into gh-pages. Commit and push without force. Verify that the deployed site contains the expected build, the guide and the PDF. A Git branch alone does not guarantee a live site.
+
+## Send a copy privately
+
+From the repository root run `python3 scripts/share_site.py`. Send dist/Duetto-Showcase.zip to a reviewer. It includes a single HTML file with the demo, searchable chapters, images and embedded downloads, plus a separate PDF. Extract first, then open Duetto-Showcase.html in a desktop browser. This copy does not require GitHub access. External reference links need an internet connection.
