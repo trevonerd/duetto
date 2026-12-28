@@ -1,0 +1,36 @@
+<div class="site" id="more"><a href="#docs-02">01 &nbsp; Pair the Macs ↗</a><a href="#docs-04">02 &nbsp; Share clips ↗</a><a href="#docs-05">03 &nbsp; Transfer audio ↗</a><a href="#docs-07">04 &nbsp; Architecture ↗</a></div>
+<div class="site" id="reader" hidden>
+<aside><label for="find">Documentation</label><input id="find" type="search" placeholder="Search 21 chapters…" autocomplete="off"><div id="toc">CONTENTS</div><p id="empty" hidden>No matches. Try “clip” or “VST”.</p></aside>
+<div id="chapters">CHAPTERS</div>
+</div>
+<div class="site" id="tail"><span>Duetto &nbsp;·&nbsp; Independent project proposal</span><a href="Duetto-Offline.html" download>Offline demo ↓</a></div>
+<script>
+const chapters = Array.from(document.querySelectorAll('#chapters article'));
+const entries = Array.from(document.querySelectorAll('#toc a'));
+const find = document.getElementById('find');
+function filterChapters() {
+  const q = find.value.toLowerCase().trim();
+  entries.forEach((entry,i)=>entry.hidden=!chapters[i].textContent.toLowerCase().includes(q));
+  document.getElementById('empty').hidden=entries.some(a=>!a.hidden);
+}
+find.addEventListener('input',filterChapters);
+find.addEventListener('keydown', e=>{
+  if(e.key==='Enter') entries.find(a=>!a.hidden)?.click();
+});
+function route(){
+  const target = location.hash.slice(1);
+  const i=chapters.findIndex(c=>c.id===target);
+  const doc=i>=0;
+  document.querySelectorAll('#pitch,#wrap,#more').forEach(el=>el.hidden=doc);
+  document.getElementById('reader').hidden=!doc;
+  document.getElementById('demolink').classList.toggle('active',!doc);
+  document.getElementById('doclink').classList.toggle('active',doc);
+  entries.forEach((a,n)=>a.classList.toggle('active',i===n));
+  chapters.forEach((a,n)=>a.hidden=n!==i);
+  document.title=doc?'Duetto · '+chapters[i].querySelector('h1').innerText:'Duetto · One Live Set. Two studios.';
+  if(doc){find.value='';filterChapters();$('#toc').scrollTop=Math.max(0,entries[i].offsetTop-100)}
+  fit();window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
