@@ -19,14 +19,14 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install 1.90.0 --profile minimal --component rustfmt,clippy
       - run: cargo fetch --locked
-      - run: python3 scripts/check.py
-      - run: cargo test --release --workspace --locked --offline
-      - run: python3 scripts/rehearsal.py
       - name: Native panel tests
         if: runner.os == 'macOS'
         run: |
-          cargo build --release --locked --offline -p duetto-host
-          DUETTO_HOST_BINARY="$PWD/target/release/duetto-host" swift test --package-path mac
+          cargo build --locked --offline -p duetto-host
+          DUETTO_HOST_BINARY="$PWD/target/debug/duetto-host" swift test --package-path mac
+      - run: python3 scripts/check.py
+      - run: cargo test --release --workspace --locked --offline
+      - run: python3 scripts/rehearsal.py
       - name: Build and verify the universal Mac developer kit
         if: runner.os == 'macOS'
         run: |
@@ -41,5 +41,7 @@ jobs:
           path: |
             dist/Duetto-macOS-universal-dev.zip
             dist/Duetto-macOS-universal-dev.zip.sha256
+            dist/Duetto-*.dmg
+            dist/Duetto-*.dmg.sha256
           if-no-files-found: error
           retention-days: 14

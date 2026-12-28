@@ -8,3 +8,5 @@
 6. 0.3 is the document version. The Rust crate has its own version 0.1.0. No production binary has been released. No code licence is implied by the goal of releasing as open source.
 
 7. Parameter Lab 0.1.0 uses SwiftUI, Network.framework, an ephemeral Rust child and a Python Control Surface. Use an existing SSH route before adding a hosted rendezvous. One stock control keeps the first test independently auditable. Never change roles or advance a gesture using a peer-supplied identity after authentication.
+
+8. Parameter Lab 0.2.0 uses a separately installed Tailscale VPN for the first two-studio trial. A single private invitation selects the host and supplies a random secret. The app builds the TLS tunnel for both the panel and Live. This keeps the Python and Rust loopback contract unchanged. Local / SSH remains an advanced fallback. Distribute a drag-to-Applications DMG and offer an explicit per-user script install. No background service or administrator installer is needed by Duetto. Apple notarization and testing on independent networks remain outstanding.

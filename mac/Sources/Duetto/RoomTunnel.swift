@@ -112,44 +112,48 @@ final class RoomTunnel {
         let server = try NWListener(using: settings)
         listener = server
         server.stateUpdateHandler = { [weak self, weak server] state in
-            guard let self, let server, self.listener === server else { return }
-            switch state {
-            case .ready:
-                guard !self.started else { return }
-                guard let port = server.port?.rawValue, port > 0 else { onFailure(); return }
-                self.started = true
-                onReady(port)
-            case .waiting, .failed, .cancelled: onFailure()
-            default: break
+            DispatchQueue.main.async { [weak self, weak server] in
+                guard let self, let server, self.listener === server else { return }
+                switch state {
+                case .ready:
+                    guard !self.started else { return }
+                    guard let port = server.port?.rawValue, port > 0 else { onFailure(); return }
+                    self.started = true
+                    onReady(port)
+                case .waiting, .failed, .cancelled: onFailure()
+                default: break
+                }
             }
         }
         server.newConnectionHandler = { [weak self, weak server] incoming in
-            guard let self, let server, self.listener === server, self.pairs.count < 6,
-                  case .hostPort(let peer, _) = incoming.endpoint,
-                  case .ipv4(let address) = peer else { incoming.cancel(); return }
-            let ip = address.rawValue.map { String($0) }.joined(separator: ".")
-            guard (hostMode && localIP != "127.0.0.1") ? PrivateNetwork.valid(ip) : ip == "127.0.0.1"
-            else { incoming.cancel(); return }
-            let id = UUID()
-            let pair = TunnelStream(incoming) { [weak self] in self?.pairs[id] = nil }
-            self.pairs[id] = pair
-            pair.open {
-                let destination: String
-                let number: UInt16
-                let config: NWParameters
-                switch direction {
-                case .host(let port):
-                    destination = "127.0.0.1"
-                    number = port
-                    config = try Self.parameters()
-                case .guest(let host, let port):
-                    destination = host
-                    number = port
-                    config = try Self.parameters(secret: secret)
-                    config.requiredLocalEndpoint = .hostPort(host: NWEndpoint.Host(localIP), port: .any)
+            DispatchQueue.main.async { [weak self, weak server] in
+                guard let self, let server, self.listener === server, self.pairs.count < 6,
+                      case .hostPort(let peer, _) = incoming.endpoint,
+                      case .ipv4(let address) = peer else { incoming.cancel(); return }
+                let ip = address.rawValue.map { String($0) }.joined(separator: ".")
+                guard (hostMode && localIP != "127.0.0.1") ? PrivateNetwork.valid(ip) : ip == "127.0.0.1"
+                else { incoming.cancel(); return }
+                let id = UUID()
+                let pair = TunnelStream(incoming) { [weak self] in self?.pairs[id] = nil }
+                self.pairs[id] = pair
+                pair.open {
+                    let destination: String
+                    let number: UInt16
+                    let config: NWParameters
+                    switch direction {
+                    case .host(let port):
+                        destination = "127.0.0.1"
+                        number = port
+                        config = try Self.parameters()
+                    case .guest(let host, let port):
+                        destination = host
+                        number = port
+                        config = try Self.parameters(secret: secret)
+                        config.requiredLocalEndpoint = .hostPort(host: NWEndpoint.Host(localIP), port: .any)
+                    }
+                    guard let port = NWEndpoint.Port(rawValue: number) else { throw Wire.Failure.invalid }
+                    return NWConnection(host: NWEndpoint.Host(destination), port: port, using: config)
                 }
-                guard let port = NWEndpoint.Port(rawValue: number) else { throw Wire.Failure.invalid }
-                return NWConnection(host: NWEndpoint.Host(destination), port: port, using: config)
             }
         }
         server.start(queue: .main)
@@ -186,28 +190,32 @@ private final class TunnelStream {
             if self?.connected == false { self?.close() }
         }
         source.stateUpdateHandler = { [weak self] state in
-            guard let self, !self.closed else { return }
-            switch state {
-            case .ready:
-                guard self.destination == nil else { return }
-                // Wait for inbound TLS authentication before opening a Rust socket.
-                guard let remote = try? makeDestination() else { self.close(); return }
-                self.destination = remote
-                remote.stateUpdateHandler = { [weak self] state in
-                    guard let self, !self.closed, let dest = self.destination else { return }
-                    switch state {
-                    case .ready:
-                        guard !self.connected else { return }
-                        self.connected = true
-                        self.pump(self.source, dest)
-                        self.pump(dest, self.source)
-                    case .failed, .cancelled: self.close()
-                    default: break
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.closed else { return }
+                switch state {
+                case .ready:
+                    guard self.destination == nil else { return }
+                    // Wait for inbound TLS authentication before opening a Rust socket.
+                    guard let remote = try? makeDestination() else { self.close(); return }
+                    self.destination = remote
+                    remote.stateUpdateHandler = { [weak self] state in
+                        DispatchQueue.main.async { [weak self] in
+                            guard let self, !self.closed, let dest = self.destination else { return }
+                            switch state {
+                            case .ready:
+                                guard !self.connected else { return }
+                                self.connected = true
+                                self.pump(self.source, dest)
+                                self.pump(dest, self.source)
+                            case .failed, .cancelled: self.close()
+                            default: break
+                            }
+                        }
                     }
+                    remote.start(queue: .main)
+                case .failed, .cancelled: self.close()
+                default: break
                 }
-                remote.start(queue: .main)
-            case .failed, .cancelled: self.close()
-            default: break
             }
         }
         source.start(queue: .main)
@@ -218,13 +226,17 @@ private final class TunnelStream {
         guard !closed else { return }
         from.receive(minimumIncompleteLength: 1, maximumLength: 16384) {
             [weak self] bytes, _, complete, error in
-            guard let self, !self.closed else { return }
-            guard error == nil, let bytes, !bytes.isEmpty else { self.close(); return }
-            to.send(content: bytes, completion: .contentProcessed { [weak self] error in
-                guard let self else { return }
-                if error != nil || complete { self.close() }
-                else { self.pump(from, to) }
-            })
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.closed else { return }
+                guard error == nil, let bytes, !bytes.isEmpty else { self.close(); return }
+                to.send(content: bytes, completion: .contentProcessed { [weak self] error in
+                    DispatchQueue.main.async { [weak self] in
+                        guard let self else { return }
+                        if error != nil || complete { self.close() }
+                        else { self.pump(from, to) }
+                    }
+                })
+            }
         }
     }
 

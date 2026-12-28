@@ -71,6 +71,25 @@ final class TunnelTests: XCTestCase {
         guest.finishGesture()
         try await waitFor { guest.seq == 2 && guest.readback(.guest) == "Panel confirmed" }
         XCTAssertEqual(guest.value, 600_000)
+        let probe = Process()
+        let input = Pipe()
+        probe.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        probe.arguments = ["python3", root.appendingPathComponent("scripts/tunnel_probe.py").path]
+        probe.standardInput = input
+        let config: [String: Any] = [
+            "host": ["port": rustPort, "token": hostSecret] as [String: Any],
+            "guest": ["port": forwardedPort, "token": credentials] as [String: Any]
+        ]
+        try probe.run()
+        defer { if probe.isRunning { probe.terminate() } }
+        try input.fileHandleForWriting.write(contentsOf: JSONSerialization.data(withJSONObject: config))
+        try input.fileHandleForWriting.close()
+        try await waitFor { !probe.isRunning }
+        XCTAssertEqual(probe.terminationStatus, 0)
+        try await waitFor { guest.seq == 6 }
+        XCTAssertEqual(guest.value, 170_000)
         sender.stop()
         try await waitFor { guest.status == .offline }
     }

@@ -19,3 +19,11 @@ Run `cargo fetch --locked` once after installing the pinned toolchain. Run `pyth
 ## Blocked hardware evidence
 
 M2 and M3 need a disposable Live 12 installation and a second Mac for full acceptance. Record the exact builds, parameter identifiers, original values and normalized read-backs following LIVE_PROBE.md. Test one Mac per role, then switch. No row in the product acceptance ledger is promoted on the basis of a mock. Timing from localhost does not establish real Live performance, audio quality or wide-area latency.
+
+## 0.2.0 remote checks
+
+The 0.1.0 baseline passed on the development branch before the transport changes. The first 0.2.0 build failed to compile because Network.framework callbacks did not carry Swift main actor isolation. The callbacks now dispatch to the main queue explicitly.
+
+Run the Swift tests with DUETTO_HOST_BINARY set as shown in DEPENDENCIES.md. TunnelTests starts the Rust process, tries a bad PSK with an otherwise valid guest credential, joins through a TLS connection, edits the dial, then keeps the guest panel connected while two Python Session instances drive mock parameters in both directions. The guest adapter uses the same forward as the guest panel over a second stream. Teardown must disconnect the panel. LiveInstallerTests use a temporary library and verify repeated installation, rejection of modified files, symbolic links and a Live restart during staging.
+
+This test uses real TCP and TLS endpoints on one runner with a loopback address in place of the VPN. It cannot confirm Tailscale routing, physical Mac firewall prompts, actual control surface availability or any WAN latency. The two-studio run in QUICKSTART and the hardware procedure remain required. Do not mark the two-Mac acceptance rows as passed.

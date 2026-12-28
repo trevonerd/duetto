@@ -17,6 +17,12 @@ The TCP stream uses the framing below. First frame fields are type=hello, v=1, r
 
 All rows except gesture carry a type discriminator equal to the message name. The lifecycle below describes the full design, including work beyond this prototype.
 
+## Private VPN envelope · Parameter Lab 0.2.0
+
+Remote mode carries the same framed bytes over two independent guest streams. The host listens for TLS at its selected tunnel IPv4 and a dynamic port. The guest binds a separate loopback listener for its panel and Live. Each accepted guest connection gets a new outbound TLS stream to the host. A host-side stream opens the Rust loopback connection only after inbound TLS negotiation. Each direction queues one read of up to 16 KiB before waiting for a send completion. There are at most six pairs per listener. Close all pairs on teardown.
+
+The invitation has four colon-separated fields. They are duetto1, canonical private tunnel IPv4, decimal port from 1024 through 65535, and 32 random bytes encoded in lowercase hexadecimal. HKDF-SHA256 takes the UTF-8 bytes of that hex string, empty salt, and separate info strings Duetto/1/tls and Duetto/1/guest. Both outputs are 32 bytes. Use the first as the TLS 1.2 PSK with constant public identity Duetto/1 and TLS_PSK_WITH_AES_128_GCM_SHA256. Encode the second as lowercase hex for guest authentication. The host credential is independently random. Keep all secrets out of logs. Closing the room invalidates the invite. Automatic resumption and single-use invites are future work.
+
 ## Channels
 
 - Local IPC uses a 4-byte unsigned big-endian byte count followed by 1–16384 bytes of UTF-8 JSON. Bound length before allocation. Reject duplicate keys, unknown versions and unexpected fields. Disconnect on repeated violations. Use a connection deadline and partial-frame tests. The sample body in gesture.json is a fixture, not a credential.

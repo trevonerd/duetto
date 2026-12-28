@@ -82,6 +82,7 @@ def build():
         bundled.mkdir(parents=True)
         for name in ("__init__.py", "session.py", "binding.py", "wire.py"):
             shutil.copyfile(ROOT / "bridge" / "Duetto" / name, bundled / name)
+        shutil.copytree(OUT / "licenses", resources / "licenses")
         run("codesign", "--force", "--sign", "-", binaries / "duetto-host")
         run("codesign", "--force", "--sign", "-", app)
         run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
@@ -102,6 +103,20 @@ def build():
         archive.replace(OUT / filename)
         (OUT / (filename + ".sha256")).write_text(f"{digest}  {filename}\n")
         print("Ad-hoc developer build", digest)
+        image_root = temp / "disk"
+        image_root.mkdir()
+        shutil.copytree(app, image_root / app.name)
+        (image_root / "Applications").symlink_to("/Applications", target_is_directory=True)
+        for doc in ("QUICKSTART", "LIVE_PROBE"):
+            shutil.copyfile(kit / (doc + ".md"), image_root / (doc + ".txt"))
+        dmg = temp / ("Duetto-" + VERSION + ".dmg")
+        run("hdiutil", "create", "-volname", "Duetto", "-format", "UDZO",
+            "-fs", "HFS+", "-srcfolder", image_root, dmg)
+        run("hdiutil", "verify", dmg)
+        digest = hashlib.sha256(dmg.read_bytes()).hexdigest()
+        dmg.replace(OUT / dmg.name)
+        (OUT / (dmg.name + ".sha256")).write_text(f"{digest}  {dmg.name}\n")
+        print("Verified installer image", digest)
 
 
 if __name__ == "__main__":
