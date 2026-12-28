@@ -1,6 +1,6 @@
 # Engineering kickoff
 
-Implement milestone M1 below. Keep the reference sequence API compatible with the supplied tests. Use Python standard-library objects to fake Live until a disposable Live installation is available. The first deliverable is an executable vertical slice with a reproducible test and a captured read-back. Do not spend the first iteration rebuilding the demo UI.
+M1 is implemented in scripts/rehearsal.py. Run cargo fetch --locked before the first offline build. M2 has a candidate adapter and requires a disposable Live installation for validation. Read QUICKSTART.md and LIVE_PROBE.md. Record real results before expanding the supported controls. The Mac panel is an early piece of M7. Its existence says nothing about Live compatibility.
 
 | Milestone | Build | Exit condition |
 |---|---|---|

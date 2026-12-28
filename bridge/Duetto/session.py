@@ -99,9 +99,8 @@ class Session:
 
     def _poll(self):
         observed = self.binding.read()
-        if self.readback is not None and self.pending is None:
+        if self.readback is not None and self.pending is None and self.inflight is None:
             require(abs(observed - self.readback) <= 2)
-        self.readback = None
         now = self.clock()
         require(self.timeout is None or now <= self.timeout)
         self.wire.poll()

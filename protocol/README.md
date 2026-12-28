@@ -1,6 +1,21 @@
 # Duetto protocol draft 1
 
-Only the gesture body validator and host ordering model exist. All framing, identity, persistence, reconnect, media and ACK work is specified for implementation. A peer can never supply its own author role or the host's monotonic clock.
+## Parameter Lab subset
+
+The launcher writes a single JSON line with host and guest secrets and a numeric epoch to the Rust child’s stdin. The two secrets are independent strings of 64 lowercase hex characters. The host replies with a JSON line containing port. EOF on stdin ends the room. No token belongs on the command line.
+
+The TCP stream uses the framing below. First frame fields are type=hello, v=1, role=host or guest, client=panel or live, token. Role is then fixed by the authenticated socket. At most one connection is permitted for each role/client pair. An accepted Live connection takes precedence over that role's panel. Duplicate identities, malformed bodies and unauthenticated clients are closed. There is no durable history or host authentication at this layer.
+
+| Message | Fields | Meaning |
+| --- | --- | --- |
+| state | seq, epoch, value, host, guest, host_live, guest_live, host_counter, guest_counter | Sent to the room on join or leave. A sync request fetches it for one socket. |
+| gesture | Exactly gesture.json, no type field | Bound to target 10, generation 1. One client counter stream per role. |
+| commit | seq, author, op | op is the original gesture. Apply its normalized value in order. |
+| reject | seq, reason, value, counter | Revert to authoritative state and respect the current role watermark. |
+| ack | seq, value | The server adds role and client and broadcasts. Only matching reports for the current revision can confirm an endpoint. |
+| sync | type only | Ask for a snapshot. Rejoin explicitly after a failure. |
+
+All rows except gesture carry a type discriminator equal to the message name. The lifecycle below describes the full design, including work beyond this prototype.
 
 ## Channels
 

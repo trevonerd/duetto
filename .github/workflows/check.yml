@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        os: [macos-latest, macos-15-intel, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -37,7 +37,7 @@ jobs:
         if: runner.os == 'macOS' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Duetto-macOS-universal-dev
+          name: Duetto-macOS-universal-dev-${{ runner.arch }}
           path: |
             dist/Duetto-macOS-universal-dev.zip
             dist/Duetto-macOS-universal-dev.zip.sha256

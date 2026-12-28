@@ -1,6 +1,10 @@
 # Security requirements
 
-This is an offline prototype with no server. The following controls are required before enabling networking. They are not certified properties of a shipped product.
+Parameter Lab is an experimental local server. It binds exclusively to IPv4 loopback. The standalone HTML demo is separate. A running room grants one panel and one Live client per role to anyone who can reach the endpoint and present that role’s 32-byte random bearer credential. Closing the host ends those credentials. The current credential is reusable for its room. A local grant file authorizes the Live probe until revoked. No automatic server authentication or encryption is provided on the loopback socket. Never forward the port to a public listener. Use only a trusted endpoint and a separately verified private SSH tunnel. Do not use shared accounts or untrusted machines.
+
+The host and client do not check Set identity across machines. The test only supports one verified stock filter on a disposable Set. A connected peer can immediately change that parameter. Keep playback stopped and levels low. Close both probes before switching Sets. Logs, release archives and screenshots must never contain a live token.
+
+The following controls are production requirements. They are not certified properties of a shipped product.
 
 | Boundary | Risk | Required control and test |
 |---|---|---|

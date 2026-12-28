@@ -55,8 +55,9 @@ class Binding:
         tracks = [t for t in self.song.tracks if t.name == TRACK_NAME]
         check(len(tracks) == 1 and handles_equal(tracks[0], self.track))
         check(not self.track.is_frozen and not self.song.record_mode)
-        check(not self.song.session_automation_record)
-        check(any(handles_equal(d, self.device) for d in self.track.devices))
+        check(not self.song.session_automation_record and not self.song.session_record)
+        filters = [d for d in self.track.devices if d.class_name in DEVICE_CLASSES]
+        check(len(filters) == 1 and handles_equal(filters[0], self.device))
         check(self.device.class_name in DEVICE_CLASSES)
         check(handles_equal(self.param, cutoff(self.device)))
         p = self.param

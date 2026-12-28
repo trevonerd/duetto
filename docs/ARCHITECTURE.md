@@ -1,6 +1,21 @@
 # System design and implementation boundaries
 
-## Process model
+## Parameter Lab 0.1.0 · implemented slice
+
+```mermaid
+flowchart LR
+  HA[Host panel] <-->|loopback| R[Rust room]
+  HL[Host Live probe] <-->|loopback| R
+  GA[Guest panel] <-->|loopback| T[Trusted SSH tunnel]
+  GL[Guest Live probe] <-->|loopback| T
+  T <-->|forward to host loopback| R
+```
+
+The host panel starts a child process. The guest uses a preconfigured tunnel or a second local instance. Each panel can edit while its own Live probe is disconnected. Enabling the probe grants the role to the selected stock device, and that role's panel becomes an observer. The server orders typed events for target 10 only. Every new room starts at 500000 millionths. ACK indicates a reported read-back, never a proof of peer identity or of audio output.
+
+There is no durable journal, guest service, standalone signalling or media path in this build. The implementation uses one explicit target and no project-wide object discovery. The production design below remains a proposal.
+
+## Target process model
 
 ```mermaid
 flowchart LR
@@ -17,17 +32,17 @@ flowchart LR
   BB --- LB[Live B]
 ```
 
-In this repository only the pure in-memory ordering component and Python boundary helpers are implemented. The diagram describes the target. Audio stays in the two Live processes. Optional voice has an independent, muted-by-default track and must never feed a recorded track automatically.
+Audio stays in the two Live processes. Optional voice has an independent, muted-by-default track and must never feed a recorded track automatically.
 
 ## Boundaries and contracts
 
 | Component | Owner | Input and output |
 |---|---|---|
-| bridge/Duetto, planned | Live script thread | Read selected capabilities and object bindings. Emit proposals and expected-value ACKs. Apply bounded commands. No bulk I/O. |
+| bridge/Duetto, single target | Live script thread | Read selected capabilities and object bindings. Emit proposals and expected-value ACKs. Apply bounded commands. No bulk I/O. |
 | crates/sync-core | One writer per room | Current Rust prototype takes typed gestures, peer and host time. Produces commit or rejection. Extend with musical operations as separate typed reducers. |
-| Session service, planned | Rust worker | Authenticates, maps transport to peer, sequences and persists accepted commits, checks ACKs. Publishes read-only state to UI. |
+| Session service, partial | Rust worker | Authenticates, maps transport to peer, sequences and persists accepted commits, checks ACKs. Publishes read-only state to UI. |
 | Media service, planned | Bounded worker pool | Accept approved manifests and chunk ranges, verify bytes and emit staged media IDs. Never takes an arbitrary destination. |
-| UI, planned | Swift main actor | Show host/join, preflight, activity, permissions, conflicts, media and recovery. No direct writes into Live. |
+| UI, partial | Swift main actor | Show host/join, preflight, activity, permissions, conflicts, media and recovery. No direct writes into Live. |
 | Rendezvous, planned | Small WSS service | Short-lived offer, answer and ICE routing. No project data. Rate limit and delete expired room state. |
 
 Begin with one process per Mac outside Live and a private local authenticated control channel. On macOS consider Unix sockets with user-only directory permissions if supported by the embedded interpreter. Otherwise bind TCP only to loopback. Keep the same framed body on Windows. The desktop UI may restart without losing the journal.

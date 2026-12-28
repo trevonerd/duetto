@@ -40,7 +40,7 @@ def fixture():
     track = Record(name="DUETTO PROBE", devices=[device], is_frozen=False,
                    view=Record(selected_device=device))
     song = Record(tracks=[track], view=Record(selected_track=track),
-                  session_automation_record=False, record_mode=False)
+                  session_automation_record=False, record_mode=False, session_record=False)
     return song, cutoff
 
 
@@ -102,3 +102,19 @@ class BindingTest(unittest.TestCase):
             with self.assertRaises(UnsafeBinding):
                 self.binding.apply(value)
         self.assertEqual(self.param.value, 30)
+
+    def test_second_filter_on_same_track_invalidates_binding(self):
+        track = self.song.tracks[0]
+        track.devices.append(Record(class_name="AutoFilter", parameters=[Parameter()]))
+        with self.assertRaises(UnsafeBinding):
+            self.binding.apply(700000)
+        self.assertEqual(self.param.value, 30)
+
+    def test_session_record_disallows_write_and_restore(self):
+        self.param.value = 50
+        self.song.session_record = True
+        with self.assertRaises(UnsafeBinding):
+            self.binding.apply(700000)
+        with self.assertRaises(UnsafeBinding):
+            self.binding.restore()
+        self.assertEqual(self.param.value, 50)

@@ -6,3 +6,5 @@
 4. Production internet mode targets WebRTC with an authenticated signalling design and optional TURN. For initial proof use LAN or a private network. A TURN relay cannot host an offline room. That needs an explicitly enabled persistent service with access control, retention, storage budgets and its own availability plan.
 5. The tool should remain usable by two people without paying Duetto. Relay traffic, signing and optional hosted storage have costs. Preserve a manual or self-hosted path.
 6. 0.3 is the document version. The Rust crate has its own version 0.1.0. No production binary has been released. No code licence is implied by the goal of releasing as open source.
+
+7. Parameter Lab 0.1.0 uses SwiftUI, Network.framework, an ephemeral Rust child and a Python Control Surface. Use an existing SSH route before adding a hosted rendezvous. One stock control keeps the first test independently auditable. Never change roles or advance a gesture using a peer-supplied identity after authentication.

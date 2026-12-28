@@ -213,3 +213,12 @@ class TestSession(unittest.TestCase):
         self.assertEqual(self.param.value, 75.0)
         self.assertEqual(self.wire.sent[-1]["phase"], "update")
         self.assertEqual(self.wire.sent[-1]["value"], 650000)
+
+    def test_idle_drift_drops_stale_confirmation(self):
+        for _ in range(5):
+            self.s.tick()
+        self.assertTrue(self.s.ready)
+        self.param._value = 35.0
+        self.s.tick()
+        self.assertFalse(self.s.ready)
+        self.assertEqual(self.param.listeners, [])
