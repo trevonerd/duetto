@@ -17,11 +17,11 @@ The TCP stream uses the framing below. First frame fields are type=hello, v=1, r
 
 All rows except gesture carry a type discriminator equal to the message name. The lifecycle below describes the full design, including work beyond this prototype.
 
-## Private VPN envelope · Parameter Lab 0.2.0
+## Integrated room transport · 0.3.0
 
-Remote mode carries the same framed bytes over two independent guest streams. The host listens for TLS at its selected tunnel IPv4 and a dynamic port. The guest binds a separate loopback listener for its panel and Live. Each accepted guest connection gets a new outbound TLS stream to the host. A host-side stream opens the Rust loopback connection only after inbound TLS negotiation. Each direction queues one read of up to 16 KiB before waiting for a send completion. There are at most six pairs per listener. Close all pairs on teardown.
+A private invitation contains four colon-separated fields. These are duetto2, a lowercase 64-hex host endpoint ID, a single digit identifying the home relay (0 US east, 1 US west, 2 Europe, 3 Asia-Pacific), and a random 32-byte guest key encoded in lowercase hex. The relay URLs are fixed by the pinned iroh production configuration. The invite contains no routable address chosen by the user. Discard old invitations. Treat the full string as a bearer secret.
 
-The invitation has four colon-separated fields. They are duetto1, canonical private tunnel IPv4, decimal port from 1024 through 65535, and 32 random bytes encoded in lowercase hexadecimal. HKDF-SHA256 takes the UTF-8 bytes of that hex string, empty salt, and separate info strings Duetto/1/tls and Duetto/1/guest. Both outputs are 32 bytes. Use the first as the TLS 1.2 PSK with constant public identity Duetto/1 and TLS_PSK_WITH_AES_128_GCM_SHA256. Encode the second as lowercase hex for guest authentication. The host credential is independently random. Keep all secrets out of logs. Closing the room invalidates the invite. Automatic resumption and single-use invites are future work.
+Swift launches duetto-link using private pipes. Host input contains role, local Rust port and key. The helper generates a new host endpoint identity, waits for relay readiness, then returns its public id and relay index. Guest input contains role, id, relay and key. The guest connects to the specified public identity using ALPN duetto/room/2. Only a guest authenticated as the expected public key can reach the host loopback service. The helper accepts one connection with two independent bidirectional QUIC streams for the guest panel and the optional Live adapter. It returns a loopback port to the guest UI. The host credential is random. Both clients derive the separate room guest credential using HKDF-SHA256 with the UTF-8 bytes of the key hex string, empty salt, info Duetto/1/guest and 32 output bytes encoded in lowercase hex. End the host session to revoke all access.
 
 ## Channels
 

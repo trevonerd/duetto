@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel, ubuntu-latest, windows-latest]
+        os: [macos-15-intel, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -27,17 +27,90 @@ jobs:
       - run: python3 scripts/check.py
       - run: cargo test --release --workspace --locked --offline
       - run: python3 scripts/rehearsal.py
-      - name: Build and verify the universal Mac developer kit
-        if: runner.os == 'macOS'
+      - name: Isolated link tests
+        if: runner.os == 'Linux'
+        working-directory: link
         run: |
+          rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy
+          cargo fetch --locked
+          cargo fmt -- --check
+          cargo test --locked --offline
+          cargo clippy --locked --offline --all-targets -- -D warnings
+          cargo build --locked --offline
+      - name: Rehearse the public rendezvous with synthetic data
+        if: runner.os == 'Linux' && github.event_name != 'pull_request'
+        run: python3 scripts/internet_smoke.py --host target/release/duetto-host --link link/target/debug/duetto-link
+
+  link:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [aarch64-apple-darwin, x86_64-apple-darwin]
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - working-directory: link
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal --target ${{ matrix.target }}
+          cargo fetch --locked
+          cargo build --locked --offline --release --target ${{ matrix.target }}
+          cd target/${{ matrix.target }}/release
+          shasum -a 256 duetto-link > duetto-link.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: slice-${{ matrix.target }}
+          path: |
+            link/target/${{ matrix.target }}/release/duetto-link
+            link/target/${{ matrix.target }}/release/duetto-link.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  kit:
+    needs: [link, verify]
+    if: github.event_name != 'pull_request'
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          pattern: slice-*
+          path: dist/slices
+      - name: Verify the two slices from this run
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            (cd dist/slices/slice-$target && shasum -a 256 -c duetto-link.sha256)
+            mkdir -p link/target/$target/release
+            install -m 755 dist/slices/slice-$target/duetto-link link/target/$target/release/duetto-link
+          done
+          rustup toolchain install 1.90.0 --profile minimal --component rustfmt,clippy
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          cargo fetch --locked
+          (cd link && rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy && cargo fetch --locked)
+      - name: Build and verify the universal Mac developer kit
+        run: |
           python3 scripts/licenses.py
-          python3 scripts/build_mac.py
+          python3 scripts/build_mac.py --ci-link-slices
+      - name: Test Swift sessions and Live doubles over the bundled Internet transport
+        run: |
+          ditto -x -k dist/Duetto-macOS-universal-dev.zip dist/extracted
+          bin="$PWD/dist/extracted/Duetto-Developer/Duetto.app/Contents/MacOS"
+          codesign --verify --deep --strict dist/extracted/Duetto-Developer/Duetto.app
+          export DUETTO_HOST_BINARY="$bin/duetto-host"
+          export DUETTO_LINK_BINARY="$bin/duetto-link"
+          swift test --package-path mac
+          python3 scripts/internet_smoke.py --host "$DUETTO_HOST_BINARY" --link "$DUETTO_LINK_BINARY"
       - name: Keep ad-hoc test build for review
-        if: runner.os == 'macOS' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Duetto-macOS-universal-dev-${{ runner.arch }}
+          name: Duetto-macOS-universal-dev
           path: |
             dist/Duetto-macOS-universal-dev.zip
             dist/Duetto-macOS-universal-dev.zip.sha256

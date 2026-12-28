@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 TARGETS = ("aarch64-apple-darwin", "x86_64-apple-darwin")
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def run(*cmd):
@@ -43,7 +43,9 @@ def universal(temp, dest):
     run("lipo", "-create", *slices, "-output", dest / "Duetto")
     hosts = [ROOT / "target" / triple / "release" / "duetto-host" for triple in TARGETS]
     run("lipo", "-create", *hosts, "-output", dest / "duetto-host")
-    for name in ("Duetto", "duetto-host"):
+    links = [ROOT / "link" / "target" / triple / "release" / "duetto-link" for triple in TARGETS]
+    run("lipo", "-create", *links, "-output", dest / "duetto-link")
+    for name in ("Duetto", "duetto-host", "duetto-link"):
         (dest / name).chmod(0o755)
         run("lipo", dest / name, "-verify_arch", "arm64", "x86_64")
 
@@ -54,7 +56,12 @@ def build():
     os.chdir(ROOT)
     os.environ["MACOSX_DEPLOYMENT_TARGET"] = "13.0"
     OUT.mkdir(exist_ok=True)
+    if sys.argv[1:] not in ([], ["--ci-link-slices"]):
+        sys.exit("Unexpected build option")
     for target in TARGETS:
+        if not sys.argv[1:]:
+            subprocess.run(["cargo", "build", "--release", "--locked", "--offline",
+                            "--target", target], cwd=ROOT / "link", check=True)
         run("cargo", "build", "--release", "--locked", "--offline", "-p",
             "duetto-host", "--target", target)
     with tempfile.TemporaryDirectory(dir=OUT) as work:
@@ -70,9 +77,9 @@ def build():
             "CFBundleIdentifier": "io.github.trevonerd.duetto.dev",
             "CFBundleExecutable": "Duetto", "CFBundleName": "Duetto",
             "CFBundleDisplayName": "Duetto", "CFBundleShortVersionString": VERSION,
-            "CFBundleVersion": "2", "CFBundlePackageType": "APPL",
+            "CFBundleVersion": "3", "CFBundlePackageType": "APPL",
             "CFBundleIconFile": "Duetto", "LSMinimumSystemVersion": "13.0",
-            "NSLocalNetworkUsageDescription": "Connect two Duetto panels through your private network.",
+            "NSLocalNetworkUsageDescription": "Connect two Duetto panels over an encrypted connection.",
             "NSHighResolutionCapable": True, "NSPrincipalClass": "NSApplication",
         }
         (contents / "Info.plist").write_bytes(plistlib.dumps(info))
@@ -84,6 +91,7 @@ def build():
             shutil.copyfile(ROOT / "bridge" / "Duetto" / name, bundled / name)
         shutil.copytree(OUT / "licenses", resources / "licenses")
         run("codesign", "--force", "--sign", "-", binaries / "duetto-host")
+        run("codesign", "--force", "--sign", "-", binaries / "duetto-link")
         run("codesign", "--force", "--sign", "-", app)
         run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
         run(sys.executable, "scripts/rehearsal.py", "--binary", binaries / "duetto-host")

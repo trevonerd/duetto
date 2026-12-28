@@ -10,13 +10,13 @@ Duetto explores how two producers can edit the same Ableton Live 12 project from
 
 ![Two simulated Auto Filter controls on Marco and Andrea's Macs](showcase/02-controls.png)
 
-## Parameter Lab 0.2.0 · Remote developer preview
+## Parameter Lab 0.3.0 · Integrated Internet rooms
 
-Use the DMG on both Macs. Drag the app to Applications and install Tailscale on each machine. Share the host Mac once within Tailscale. Host → Start remote room → Copy invitation. Guest → Join → paste → Join room. Drag the shared dial in each direction from your studios. No Terminal, public port or local rehearsal is required.
+Install one DMG per Mac. The offline welcome screen checks both bundled engines and guides Live setup. Choose Use panels only to start with a shared dial. Host → Start room → Copy invitation. Guest → Join → paste → Join room. No separate VPN, SSH, router configuration or machine sharing is required. The built-in iroh transport uses public n0 relays for initial contact and encrypted fallback, and attempts a direct QUIC connection. Relay availability and network policy can affect startup.
 
 **[Remote quick start](docs/QUICKSTART.md) · [Hardware procedure](docs/LIVE_PROBE.md) · [Build requirements](docs/DEPENDENCIES.md) · [CI builds](https://github.com/trevonerd/duetto/actions/workflows/check.yml?query=branch%3Afeature%2Ffirst-session)**
 
-With Live closed, use Install Live script… on both Macs. After enabling Duetto as a Control Surface, follow the hardware procedure in a disposable Set. Connecting immediately changes the selected Auto Filter cutoff. Native Live behavior and the two-network VPN path still require hardware validation. No project, audio, clip or preset transfer is implemented in this build. The developer build has an ad-hoc signature and lacks Apple notarization.
+With Live closed, use Install Live script… on both Macs. After enabling Duetto as a Control Surface, follow the hardware procedure in a disposable Set. Connecting immediately changes the selected Auto Filter cutoff. Native Live behavior and the two-network Internet path still require hardware validation. No project, audio, clip or preset transfer is implemented in this build. The developer build has an ad-hoc signature and lacks Apple notarization.
 
 ## Try the concept
 

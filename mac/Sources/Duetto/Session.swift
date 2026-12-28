@@ -20,9 +20,9 @@ final class Session: ObservableObject {
     private var endpoint: NWConnection?
     private var host: LocalHost?
     private var token = ""
-    private var invitation = ""
-    private let tunnel = RoomTunnel()
-    @Published private(set) var vpnAddress: String?
+    private(set) var invitation = ""
+    private var tunnel: RoomTunnel?
+    @Published private(set) var connectingText = ""
     private var expectedEpoch: UInt64?
     private var counter: UInt64 = 0
     private var touch: UInt64?
@@ -46,77 +46,89 @@ final class Session: ObservableObject {
         return label + " connected"
     }
 
-    func startHosting(remoteIP: String? = nil, helperURL: URL? = nil) {
+    /// Called only on explicit Host action. No network activity occurs during setup.
+    func startInternet(hostURL: URL? = nil, linkURL: URL? = nil) {
         guard status == .offline else { return }
         let id = sessionID
         role = .host
+        connectingText = "Starting the room engine…"
         status = .connecting
         notice = ""
         token = Wire.token()
-        let secret = Wire.token()
-        vpnAddress = remoteIP
-        let guest = remoteIP == nil ? secret : RemoteInvite.credential(secret)
-        invitation = guest
+        let key = Wire.token()
+        let guest = InternetInvite.credential(key)
         let epoch = UInt64.random(in: 1..<(1 << 52))
         expectedEpoch = epoch
         let child = LocalHost()
         host = child
-        scheduleWatchdog()
+        scheduleStartupTimeout()
         do {
-            try child.start(.init(host: token, guest: guest, epoch: epoch), helperURL: helperURL, onReady: { [weak self] port in
+            try child.start(.init(host: token, guest: guest, epoch: epoch), helperURL: hostURL,
+                            onReady: { [weak self] port in
                 guard let self, self.sessionID == id else { return }
                 guard let port, port > 0 else {
-                    self.stop("The room could not start. Check the bundled host.")
+                    self.stop("The room engine could not start. Open a complete copy of Duetto.app.")
                     return
                 }
-                guard let ip = remoteIP else { self.connect(port); return }
-                self.openTunnel(.host(rustPort: port), ip, secret) { [weak self] exposed in
-                    guard let self else { return }
-                    guard let invite = RemoteInvite(host: ip, port: exposed, secret: secret) else {
-                        self.stop("Could not create an invitation. Reconnect Tailscale.")
-                        return
-                    }
-                    self.invitation = invite.code
-                    self.connect(port)
-                }
+                self.connectingText = "Preparing an encrypted invitation…"
+                self.openLink(.host(port: port, key: key), helperURL: linkURL)
             }, onExit: { [weak self] in
                 guard let self, self.sessionID == id else { return }
-                self.stop("The room host stopped.")
+                self.stop("The room engine stopped. Start a new room.")
             })
         } catch {
-            stop("Could not start duetto-host. Check that the signed helper is beside Duetto.")
+            stop("Could not start duetto-host. Check the app bundle and its signature.")
         }
     }
 
-    private func openTunnel(_ direction: RoomTunnel.Direction, _ ip: String, _ key: String,
-                            ready: @escaping (UInt16) -> Void) {
-        let id = sessionID
-        let failure = { [weak self] in
-            guard let self, self.sessionID == id else { return }
-            self.stop("Could not open the private tunnel. Check Tailscale and your firewall.")
-        }
-        do {
-            try tunnel.start(direction, localIP: ip, secret: key, onReady: { [weak self] port in
-                guard self?.sessionID == id else { return }
-                ready(port)
-            }, onFailure: failure)
-        } catch { failure() }
-    }
-
-    func joinRemote(_ invitation: RemoteInvite, localIP: String) {
-        guard status == .offline, PrivateNetwork.valid(localIP) else { return }
-        guard localIP != invitation.host else {
-            notice = "This invitation belongs to this Mac. Paste it on the other Mac."
+    func joinInternet(invite: String, linkURL: URL? = nil) {
+        guard status == .offline else { return }
+        guard let remote = InternetInvite(invite) else {
+            notice = "Paste the complete duetto2: invitation."
             return
         }
         role = .guest
-        notice = ""
+        connectingText = "Finding the host and opening an encrypted connection…"
         status = .connecting
-        vpnAddress = localIP
-        token = RemoteInvite.credential(invitation.secret)
-        scheduleWatchdog()
-        openTunnel(.guest(host: invitation.host, port: invitation.port),
-                   localIP, invitation.secret) { [weak self] port in self?.connect(port) }
+        notice = ""
+        token = InternetInvite.credential(remote.key)
+        scheduleStartupTimeout()
+        openLink(.guest(remote), helperURL: linkURL)
+    }
+
+    private func scheduleStartupTimeout() {
+        let id = sessionID
+        let timeout = DispatchWorkItem { [weak self] in
+            guard let self, self.sessionID == id, self.status == .connecting else { return }
+            self.stop("Room setup timed out. Check internet access and try again. A relay may be unavailable.")
+        }
+        watchdog = timeout
+        DispatchQueue.main.asyncAfter(deadline: .now()+35, execute: timeout)
+    }
+
+    private func openLink(_ direction: RoomTunnel.Direction, helperURL: URL?) {
+        let id = sessionID
+        let link = RoomTunnel()
+        tunnel = link
+        do {
+            try link.start(direction, helperURL: helperURL, onReady: { [weak self] response in
+                guard let self, self.sessionID == id else { return }
+                switch (direction, response) {
+                case let (.host(port, _), .some(.host(invite))):
+                    self.invitation = invite.code
+                    self.connect(port)
+                case let (.guest(_), .some(.guest(port))):
+                    self.connect(port)
+                default:
+                    self.stop("Could not open the room link. Check your connection and relay availability.")
+                }
+            }, onExit: { [weak self] in
+                guard let self, self.sessionID == id else { return }
+                self.stop("The room link stopped. Check internet access, the invitation and relay availability.")
+            })
+        } catch {
+            stop("Could not start duetto-link. Check the app bundle and its signature.")
+        }
     }
 
     func join(port: UInt16, token: String) {
@@ -125,12 +137,11 @@ final class Session: ObservableObject {
         role = .guest
         notice = ""
         self.token = token
-        scheduleWatchdog()
         connect(port)
     }
 
     func copyInvite() {
-        guard status == .online, role == .host else { return }
+        guard status == .online, role == .host, !invitation.isEmpty else { return }
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         guard pasteboard.setString(invitation, forType: .string) else {
@@ -171,8 +182,9 @@ final class Session: ObservableObject {
         watchdog = nil
         endpoint?.cancel()
         endpoint = nil
-        tunnel.stop()
-        vpnAddress = nil
+        tunnel?.stop()
+        tunnel = nil
+        connectingText = ""
         host?.stop()
         host = nil
         status = .offline
@@ -196,6 +208,9 @@ final class Session: ObservableObject {
             stop("Invalid local port.")
             return
         }
+        watchdog?.cancel()
+        scheduleWatchdog()
+        connectingText = "Checking the room and reading the current value…"
         port = number
         let options = NWProtocolTCP.Options()
         options.noDelay = true
@@ -210,7 +225,7 @@ final class Session: ObservableObject {
                     self.send(Wire.Hello(role: self.role, token: self.token))
                     self.receive(count: 4, header: true)
                 case .failed, .cancelled, .waiting:
-                    self.stop("Connection lost. Check the host and local tunnel.")
+                    self.stop("Connection lost. Check the host and your internet connection.")
                 default: break
                 }
             }
@@ -228,12 +243,8 @@ final class Session: ObservableObject {
         let id = sessionID
         let check = DispatchWorkItem { [weak self] in
             guard let self, self.sessionID == id else { return }
-            if let ip = self.vpnAddress, PrivateNetwork.address() != ip {
-                self.stop("Private network changed. Reconnect Tailscale and start again.")
-                return
-            }
             if ProcessInfo.processInfo.systemUptime - self.lastMessage >= 12 {
-                self.stop("No room response. Check the token and local tunnel.")
+                self.stop("No room response. Check internet access and ask for a fresh invitation.")
                 return
             }
             if self.status == .online { self.send(["type": "sync"]) }
@@ -266,7 +277,7 @@ final class Session: ObservableObject {
             DispatchQueue.main.async {
                 guard let self, let socket, self.endpoint === socket else { return }
                 guard error == nil, let data, data.count == count else {
-                    self.stop("Disconnected. Check the invite, shared network access and whether the room is full.")
+                    self.stop("Disconnected. Check the invitation, your internet connection and whether the room is full.")
                     return
                 }
                 do {

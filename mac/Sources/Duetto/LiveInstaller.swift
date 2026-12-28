@@ -161,6 +161,12 @@ enum LiveInstaller {
 
 @MainActor
 struct LiveInstallButton: View {
+    private let onInstalled: () -> Void
+
+    init(onInstalled: @escaping () -> Void = {}) {
+        self.onInstalled = onInstalled
+    }
+
     @State private var showing = false
     @State private var library = LiveInstaller.defaultLibrary
     @State private var result: LiveInstaller.Outcome?
@@ -172,7 +178,9 @@ struct LiveInstallButton: View {
             problem = nil
             showing = true
         }
-        .sheet(isPresented: $showing) {
+        .sheet(isPresented: $showing, onDismiss: {
+            if result != nil { onInstalled() }
+        }) {
             VStack(alignment: .leading, spacing: 16) {
                 Text(result == nil ? "Install the Live 12 Control Surface" : "Control Surface ready")
                     .font(.title2.bold())
