@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duetto · One Live Set. Two studios.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10110f;color:#f6f1df;font:16px Arial,sans-serif;--l:#c1fa53;--g:#a9aaa0;--b:#393a34;--p:#22231f}body,main,.row,nav,header,footer,.dial,.middle{display:flex;align-items:center}body{justify-content:center;min-height:100vh}main{width:1120px;height:704px;flex-direction:column;background:#191a17;overflow:hidden;border:1px solid #44453e;border-radius:17px;box-shadow:0 40px 90px #0007}main>*{width:100%}header{padding:0 30px;height:80px;border-bottom:1px solid var(--b);justify-content:space-between}header svg{width:138px}nav{gap:26px;height:100%}button{background:none;color:var(--g);border:0;font:inherit;cursor:pointer;padding:0}nav button{height:100%;border-bottom:3px solid transparent;padding:4px 5px 0;font-weight:600;font-size:15px}nav .on{color:var(--l);border-color:var(--l)}button:hover{color:white}small,.mono,footer,.label{font:13px 'SFMono-Regular','Liberation Mono',monospace;letter-spacing:.025em}small,.label{color:var(--g);text-transform:uppercase;letter-spacing:.09em;font-size:12px}.light,.lime{color:var(--l)}.light:before{content:'';display:inline-block;background:var(--l);width:8px;height:8px;border-radius:50%;margin-right:9px}section{flex:1;padding:30px 34px 0}footer{height:45px;padding:0 31px;border-top:1px solid var(--b);color:var(--g);font-size:12px;gap:26px}.push{margin-left:auto}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-1.35px}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:18px;letter-spacing:-.4px}p{line-height:1.55;color:var(--g);font-size:15px}.top{justify-content:space-between;margin-bottom:24px}.top p{margin-top:5px}.box{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:23px}.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.avatar{display:grid;place-items:center;width:34px;height:34px;background:#f6f1df;border-radius:50%;color:#191a17;font-weight:bold;margin-right:11px}.host{background:var(--l)}.person small{margin-left:11px}.dial{justify-content:center;touch-action:none;cursor:ns-resize;user-select:none}.dial svg{width:300px;height:250px;overflow:visible}.link{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#181916;border:1px solid #45463c;border-radius:50%;display:grid;place-items:center;width:52px;height:52px;color:var(--l)}.link svg{width:25px}.mid{position:relative}.dialbox{padding-bottom:18px}.dialbox .end{justify-content:space-between;border-top:1px solid var(--b);padding-top:16px}.end b{font-size:15px}.end span{font-size:14px;color:var(--g)}.action{color:var(--l);font-weight:bold;font-size:15px}.choices{display:flex;gap:5px;padding:4px;border-radius:9px;background:#11120f;border:1px solid var(--b)}.choices button{padding:10px 15px;border-radius:6px;font-size:14px}.choices .on{background:#383933;color:#f6f1df}.history{height:85px;gap:13px}.history p{font-size:14px}.history svg{width:24px}.cta{font-size:15px;border-radius:7px;background:var(--l);color:#191a17;padding:13px 20px;font-weight:bold}.cta:hover{background:#d3ff8c;color:black}.pair{height:360px;padding:30px;display:flex;flex-direction:column}.pair h2{margin:17px 0 7px}.pair .row:last-child{margin-top:auto}.code{font: bold 38px monospace;letter-spacing:2px;margin:28px 0 7px}.check{padding:15px 0;border-bottom:1px solid var(--b);font-size:15px}.check span{color:var(--l);margin-left:auto;font-size:14px}.wave{height:145px;margin:12px 0}.wave svg{height:100%;width:100%}.file{gap:14px;padding:18px 4px;border-bottom:1px solid var(--b)}.file p{font-size:14px}.file:last-child{border:0}.muted{color:var(--g)}.pair:first-child{background:#282c20;border-color:#40482f}.pair svg{width:80px}.big{font-size:32px;font-weight:bold;letter-spacing:-1px}.progress{height:4px;background:#474941;border-radius:3px;margin-bottom:17px}.progress div{height:4px;background:var(--l)}.audio{padding:24px 28px}.audio p{margin-top:4px}#stage{transform-origin:top left}body{overflow:auto}#wrap{margin:0 auto}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:repeat(6,1fr) 32px;gap:6px;margin-top:8px}.track{border-top:3px solid var(--t);padding:11px 6px;font-size:15px}.slot{background:#242521;border-radius:4px;height:63px;text-align:left;overflow:hidden}.slot svg{width:100%;height:28px}.slot b{display:block;font-size:13px;font-weight:bold;padding:7px 10px 0}.scene{align-self:center;text-align:right}.clip{color:#191a17;background:var(--t)}.clip:hover{color:#191a17;filter:brightness(1.13)}.clip[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}.focus{display:flex;gap:14px;align-items:center;margin-top:22px;padding:17px 20px}.focus p{font-size:14px}.focus .avatar{margin:0}.focus .action{margin-left:auto}
+</style>
+<style>
+body{display:block;padding:24px 0 42px}#wrap{margin:0 auto}html{scroll-behavior:smooth;scrollbar-gutter:stable}#stage{box-shadow:none}.dial{touch-action:none}header svg{height:auto}button{touch-action:manipulation}
+@media(max-width:850px){
+body{padding:8px}#wrap,main{width:100%;height:auto}header{flex-wrap:wrap;height:auto;padding:17px 16px 0;gap:12px}nav{order:3;width:100%;justify-content:space-between;gap:0;height:45px}nav button{font-size:14px}header svg{width:120px}.cols{gap:8px}section{padding:19px 12px 0}.top{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px}h1{font-size:26px}.choices{width:100%;justify-content:space-around}.choices button{padding:10px 6px;font-size:13px}.dialbox{padding:12px 4px}.dial svg{width:100%;height:auto}.link{width:30px;height:30px;top:56%}.link svg{width:17px}.avatar{width:25px;height:25px;font-size:13px;margin:0 6px 0 0}.person{flex-wrap:wrap;justify-content:center;row-gap:6px}.person small{margin:0;width:100%;text-align:center;font-size:10px}.person .push,.end span{display:none}.end b{font-size:12px;margin:auto}.dialbox .end{padding-top:10px}.history{height:auto;flex-wrap:wrap;padding:16px 0}.history>span{display:none}.history b{font-size:14px}.history p{margin-top:5px}.history button{margin:0}footer{gap:9px;padding:12px 14px;flex-wrap:wrap;height:auto;font-size:11px}footer .push{margin:0;width:100%;letter-spacing:0;font-size:10px}h3{font-size:15px}.pair{height:auto;padding:18px}.cols:not(.mid){grid-template-columns:1fr}.code{font-size:25px;margin-top:16px}.pair .row:last-child{margin-top:19px;flex-wrap:wrap;row-gap:12px}.cta{font-size:13px;padding:12px 9px}.audio{padding:15px}.audio .row,.focus,.file{flex-wrap:wrap;gap:9px}.wave{height:116px}.file b{font-size:14px}.file p{margin:0}.file .lime{margin-left:auto}.grid{grid-template-columns:repeat(6,1fr);gap:3px}.grid i,.scene{display:none}.track{overflow:hidden;padding:7px 0;font-size:11px;word-spacing:5em;text-overflow:ellipsis}.slot b{font-size:10px;padding:4px 2px;word-break:break-word}.slot svg{height:18px}.focus{margin:18px 0;padding:12px}.focus .action{margin-left:0}.big{font-size:26px}.check{font-size:13px}.check span{font-size:12px}.pair svg{height:34px}.pair h2{margin-top:12px}
+}
+</style>
+<meta name="robots" content="noindex"><meta name="description" content="Explore collaborative editing for Ableton Live 12 with a simulated two-Mac session and an illustrated product guide."><link rel="icon" href="brand/icon.png"><style>[hidden]{display:none!important}
+html{scroll-behavior:auto}body{padding:0 0 20px}
+.site{max-width:1120px;width:calc(100% - 32px);margin:auto}
+.site a{text-decoration:none;color:inherit}
+.site a:hover,.site .active,.site em{color:var(--l)}
+.site em{font-style:normal}
+#sitebar,#sitebar .links,#tail,#pitch,#more,.step{display:flex;align-items:center;justify-content:space-between}
+#sitebar{height:80px;border-bottom:1px solid #33342f}
+#sitebar img{display:block}
+#sitebar .links{gap:28px;font-size:15px;font-weight:bold}
+#sitebar .pdf{padding:10px 15px;border:1px solid #53554a;border-radius:8px}
+#pitch{padding:42px 0;gap:24px}
+#pitch h1{font-size:clamp(52px,6.3vw,82px);letter-spacing:-.06em;line-height:.98;margin-top:16px}
+.intro{max-width:420px;align-self:end}
+.intro p{font-size:20px;line-height:1.42;letter-spacing:-.4px;color:#e3e3d8}
+.intro .note{font-size:15px;letter-spacing:0;color:#a6a99b;margin-top:14px}
+#more{margin-top:24px;flex-wrap:wrap;gap:15px;font-size:15px}
+#tail{margin-top:38px;border-top:1px solid #393a34;padding-top:22px;color:#acaea5;font-size:14px;gap:12px}
+#reader{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(20px,5vw,82px);padding-top:40px}
+#reader aside{position:sticky;top:20px;align-self:start}
+#reader label{font-size:20px;letter-spacing:-.6px;font-weight:600}
+#find{width:100%;margin:16px 0 10px;padding:12px 14px;font:inherit;color:#f6f1df;background:#20211c;border:1px solid #43453e;border-radius:6px}
+#toc{position:relative;max-height:calc(100vh - 155px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55564e transparent}
+#toc a{display:block;padding:10px;font-size:14px;line-height:1.25;color:#c5c6bb;border-radius:5px}
+#toc a:hover,#toc a.active{background:#22271b;color:var(--l)}
+#reader article{max-width:750px}
+#reader h1{margin:15px 0 24px;font-size:clamp(36px,4.4vw,60px);letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
+#reader h3{margin:30px 0 8px;font-size:22px}
+#reader article p{color:#c8cabd;font-size:17px;line-height:1.6;margin:0 0 14px}
+#reader article h1+p{font-size:20px;color:#edece2}
+#reader article img{display:block;width:100%;border-radius:8px;margin:20px 0}
+#reader article small,.step a,#reader p a{color:var(--l)}
+#reader p a{text-decoration:underline;text-underline-offset:4px}
+#reader pre,.scrolltable{overflow:auto;max-width:100%;margin:24px 0}
+#reader pre,#reader blockquote{margin:22px 0;padding:20px;border-radius:8px;background:#23261e;line-height:1.5}
+#reader table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;line-height:1.45}
+#reader th,#reader td{padding:13px 10px;vertical-align:top;text-align:left;border-bottom:1px solid var(--b)}
+#reader th{background:#262a21;color:var(--l)}
+#reader td:first-child{width:21%;font-weight:600}
+.step{padding:25px 0;border-top:1px solid var(--b);margin-top:34px}
+@media(max-width:850px){
+#wrap{width:calc(100% - 16px)}#sitebar{height:64px}#sitebar img{width:112px}#sitebar .links{gap:14px;font-size:14px}#sitebar .pdf{padding:7px}
+#pitch{display:block;padding:25px 0}#pitch h1{margin-top:10px}#pitch small{font-size:10px}.intro{max-width:none;margin-top:18px}.intro p{font-size:16px}.intro .note{margin-top:6px;font-size:13px}
+#reader{display:block;padding-top:22px}#reader aside{position:static;margin-bottom:24px}#reader #toc{max-height:112px;border-bottom:1px solid var(--b)}#reader article h1+p{font-size:18px}
+#tail{font-size:12px;flex-wrap:wrap}#more{font-size:13px}#reader table{font-size:14px}
+}
+</style><body><div id="sitebar" class="site">
+<a href="#demo" aria-label="Duetto home"><img width="154" src="brand/duetto-logo.svg" alt="Duetto"></a>
+<div class="links"><a id="demolink" href="#demo">Demo</a><a id="doclink" href="#docs-01">Docs</a><a class="pdf" href="Duetto.pdf" download>PDF ↓</a></div>
+</div>
+<div id="pitch" class="site">
+<div><small>ABLETON LIVE 12 &nbsp; / &nbsp; CONCEPT 0.3</small>
+<h1>One Live Set.<br><em>Two studios.</em></h1></div>
+<div class="intro"><p>Try both sides of a remote session. Drag a dial, inspect a clip or follow a vocal take from one Mac to the other.</p><p class="note">This simulation runs in one browser. No Live connection or audio required.</p></div>
+</div>
+<div id="wrap"><main id="stage"><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 88" width="580" ><path fill-rule="evenodd" transform="translate(0 0)" fill="#C1FA53" d="M78 0H105.58L76.25 62.9A40 40 0 1 1 55.7 9.21L60 0Z M36.2 42.6A5.5 5.5 0 1 0 46.16 47.25L57.1 23.8L47.14 19.15Z"/><path fill-rule="evenodd" transform="translate(95 0)" fill="#F6F1DF" d="M78 0H105.58L76.25 62.9A40 40 0 1 1 55.7 9.21L60 0Z M36.2 42.6A5.5 5.5 0 1 0 46.16 47.25L57.1 23.8L47.14 19.15Z"/><g transform="translate(230 0)"><g fill="#F6F1DF" fill-rule="evenodd">
+ <path d="M66 0V84H47V78C43 83 36 86 28 86C11 86 0 72 0 54S12 22 29 22Q40 22 46 29V0ZM20 54C20 74 47 74 47 54S20 34 20 54Z"/>
+ <path d="M72 24H92V58C92 72 113 72 113 57V24H133V84H114V77Q108 86 95 86Q72 86 72 61Z"/>
+ <path d="M201 59H158C159 72 176 74 181 65H201Q194 86 170 86C127 86 127 22 170 22Q203 22 201 59ZM158 47H182C181 33 160 33 158 47Z"/>
+ <path d="M209 8H229V24H249V8H269V24H282V40H269V61Q269 68 276 68H282V84H270Q249 84 249 64V40H229V61Q229 68 236 68H242V84H230Q209 84 209 64V40H202V24H209Z"/>
+ <path d="M316 22C360 22 360 86 316 86S272 22 316 22ZM316 39C298 39 298 69 316 69S334 39 316 39Z"/></g></g></svg><nav><button onclick="show(0)">Room</button><button onclick="show(1)">Controls</button><button onclick="show(2)">Audio</button><button onclick="show(3)">Set</button></nav><span class="mono light" id="status">Connected</span></header><section></section><footer><span class="light">Live 12</span><span>48 kHz</span><span>124 BPM</span><span class="push">DUETTO &nbsp; / &nbsp; INTERACTIVE CONCEPT &nbsp; • &nbsp; SIMULATED DATA</span></footer></main></div>
+<script>
+const $=s=>document.querySelector(s), names=['Frequency','Resonance','Drive'], vals=[.68,.37,.22], people=['Marco','Andrea']
+let param=0, linked=true, done=false, author=1, tab=1
+function fit(){if(innerWidth<=850){$("#stage").style.transform="none";$("#wrap").style.cssText="";return}let s=Math.min(1,(document.documentElement.clientWidth-16)/1120);$('#stage').style.transform='scale('+s+')';$('#wrap').style.cssText='width:'+1120*s+'px;height:'+704*s+'px'}
+onresize=fit;fit()
+function value(){let x=vals[param];return param===0?(20*1000**x>=1000?(20*1000**x/1000).toFixed(2)+' kHz':Math.round(20*1000**x)+' Hz'):param===1?Math.round(x*100)+' %':(x*24).toFixed(1)+' dB'}
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>'
+function dial(i){
+let x=vals[param],c=i?'#f6f1df':'#c1fa53',r=-135+270*x
+let ticks=Array.from({length:61},(_,n)=>'<path d="M0 -106v'+(n%5?5:10)+'" transform="rotate('+(-135+4.5*n)+')" stroke="'+(n<=60*x?c:'#575950')+'" stroke-width="2"/>').join('')
+return `<svg viewBox="0 0 300 250"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="#42443d"/><stop offset="1" stop-color="#252622"/></linearGradient></defs><g transform="translate(150 125)">${ticks}<circle cy="4" r="85" fill="#141512"/><circle r="84" fill="url(#g${i})" stroke="#575950"/><path transform="rotate(${r})" d="M0 -76v21" stroke="${c}" stroke-width="6" stroke-linecap="round"/><text y="8" text-anchor="middle" fill="${c}" font-size="26" font-weight="bold" letter-spacing="-1">${value()}</text><text text-anchor="middle" y="106" fill="#b9bbaf" font-family="monospace" font-size="13">${names[param].toUpperCase()}</text></g></svg>`}
+function update(){document.querySelectorAll('.dial').forEach((el,i)=>{el.innerHTML=dial(i);el.setAttribute('aria-valuenow',Math.round(vals[param]*100));el.setAttribute('aria-valuetext',value())});$('#last').textContent=people[author]+' set '+names[param].toLowerCase()+' to '+value()+' on both Macs.'}
+function set(i,x){author=i;vals[param]=Math.max(0,Math.min(1,x));update()}
+function controls(){
+return `<div class="row top"><div><h1>Auto Filter</h1><p>Notturno &nbsp; / &nbsp; 03 &nbsp; Bassline &nbsp; / &nbsp; Device 02</p></div><div class="choices">${names.map((n,i)=>'<button class="'+(param==i?'on':'')+'" onclick="param='+i+';show(1)">'+n+'</button>').join('')}</div></div><div class="cols mid">${people.map((p,i)=>`<div class="box dialbox"><div class="row person"><div class="avatar ${i?'':'host'}">${p[0]}</div><h3>${p}</h3><small>${i?'Guest':'Host'}</small><span class="mono push muted">Mac 0${i+1}</span></div><div class="dial" tabindex="0" role="slider" aria-label="${p} ${names[param]}" aria-valuemin="0" aria-valuemax="100"></div><div class="row end"><b>03 &nbsp; Bassline</b><span>Auto Filter</span></div></div>`).join('')}<div class="link">${icon}</div></div><div class="row history"><span class="lime">${icon}</span><div><b id="last"></b><p>Drag either knob up or down, or use the arrow keys.</p></div><button class="push action" onclick="show(2)">View audio &nbsp; →</button></div>`}
+function room(){return `<div class="row top"><div><h1>Notturno</h1><p>Marco’s Mac &nbsp; / &nbsp; Live 12 &nbsp; / &nbsp; Session View</p></div><small>SET &nbsp; 0042 &nbsp; / &nbsp; 2 OF 2</small></div><div class="cols"><div class="box pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 88" width="202" ><path fill-rule="evenodd" transform="translate(0 0)" fill="#C1FA53" d="M78 0H105.58L76.25 62.9A40 40 0 1 1 55.7 9.21L60 0Z M36.2 42.6A5.5 5.5 0 1 0 46.16 47.25L57.1 23.8L47.14 19.15Z"/><path fill-rule="evenodd" transform="translate(95 0)" fill="#F6F1DF" d="M78 0H105.58L76.25 62.9A40 40 0 1 1 55.7 9.21L60 0Z M36.2 42.6A5.5 5.5 0 1 0 46.16 47.25L57.1 23.8L47.14 19.15Z"/></svg><h2>Confirm your partner</h2><p>Compare these words with Andrea over a call before allowing changes to your Set.</p><div class="code lime">LAGO &nbsp; RAME</div><small>Pairing preview &nbsp; / &nbsp; example only</small><div class="row"><div class="avatar">A</div><b>Andrea</b><button class="cta push" onclick="linked=true;show(1)">${linked?'Open controls':'Approve & connect'} &nbsp; →</button></div></div><div class="box pair"><small>Compatibility check</small><h2>Ready to play</h2><p>Both Macs have the same starting files.</p><div style="margin-top:14px"></div>${['Live 12 build','Set revision','Audio files','Required devices'].map((n,i)=>'<div class="row check">'+n+'<span>✓ &nbsp; '+['Match','0042','38 of 38','12 of 12'][i]+'</span></div>').join('')}</div></div><div class="history row"><p>Each Mac plays its own copy. Only project changes and approved files are shared.</p></div>`}
+function amp(n){let t=n%85,u=n%33;return 2+Math.min(62,(7+50*Math.exp(-t/24)+23*Math.exp(-u/9))*(.45+.85*(Math.sin(n*8342.216)*3215%1)**2)*(.72+.28*Math.cos(.091*n)))}
+let selected=8
+const tracks=['Drums','Percussion','Bassline','Rhodes','Strings','Lead vocal'],colors=['#f0a27d','#f7cc85','#c1fa53','#a5d7cf','#b9acf0','#efb6bd']
+const clips=['Lite','Shaker','Sub 01','Chords A','','','Break','Clave','Sub 02','Chords B','Pad in','Lead 01','Full kit','Offbeat','Octaves','','Pad out','Lead 02','Fill','','Sub 03','Outro','','Take 04']
+function grid(){
+let cells=tracks.map((t,i)=>`<b class="track" style="--t:${colors[i]}">0${i+1} &nbsp; ${t}</b>`).join('')+'<i></i>'
+clips.forEach((v,i)=>{let j=i%6
+let shape=Array.from({length:j>2?100:16},(_,k)=>{let a=amp(k+i*5)/6;return j>2?`<path d="M${k*1.36} ${14-a}v${2*a}" stroke-width="1"/>`:((k+i)%3===0?'':`<path d="M${k*8.5} ${6+4*((k*k+i*k)%5)}h${j==2?7:4}" stroke-width="2.5"/>`)}).join('')
+cells+=v?`<button class="slot clip" style="--t:${colors[j]}" aria-pressed="${selected==i}" onclick="selected=${i};show(3)"><b>▸ &nbsp;${v}</b><svg viewBox="0 0 136 28" stroke="#151613" opacity=".56">${shape}</svg></button>`:'<div class="slot"></div>'
+if(j===5)cells+='<small class="scene">0'+(1+Math.floor(i/6))+'</small>'})
+return `<div class="row top"><div><h1>Notturno</h1><p>Session clips &nbsp; / &nbsp; Select a clip to inspect its status</p></div><small>REVISION 0042 &nbsp; • &nbsp; 6 TRACKS</small></div><div class="grid">${cells}</div><div class="box focus"><div class="avatar host">M</div><div class="avatar">A</div><div><h3>${tracks[selected%6]} &nbsp; / &nbsp; ${clips[selected]}</h3><p>${selected==23&&!done?'Pending on Andrea’s Mac · Audio transfer in progress':selected%6>2?'Audio verified on both Macs':'MIDI notes match on both Macs'}</p></div><button class="action" onclick="show(${selected%6>2?2:1})">${selected%6>2?'Audio transfers':'Bassline controls'} &nbsp; →</button></div>`}
+function audio(){let pct=done?100:72
+let wave=Array.from({length:340},(_,n)=>{let a=amp(n);return '<path d="M'+n*3+' '+(70-a)+'v'+(a*2)+'" stroke="'+(n/340<pct/100?'#c1fa53':'#66685e')+'" stroke-width="2"/>'}).join('')
+return `<div class="row top"><div><h1>Audio transfers</h1><p>Notturno &nbsp; / &nbsp; Samples &nbsp; / &nbsp; Recorded</p></div><small>Marco &nbsp; → &nbsp; Andrea</small></div><div class="box audio"><div class="row"><div><h2>Vox • Take 04.wav</h2><p>06 &nbsp; Lead vocal &nbsp; / &nbsp; Scene 04 &nbsp; · &nbsp; 48 kHz &nbsp; · &nbsp; 24-bit mono</p></div><div class="big lime push">${pct}%</div></div><div class="wave"><svg viewBox="0 0 1020 140" preserveAspectRatio="none">${wave}</svg></div><div class="progress"><div style="width:${pct}%"></div></div><div class="row"><span class="mono">${done?'8.4 MB verified · Clip linked':'6.0 of 8.4 MB · Waiting to link clip'}</span><button class="push action" onclick="done=!done;show(2)">${done?'Replay transfer ↺':'Finish demo transfer →'}</button></div></div>${['Keys • Rhodes 02.wav','Drums • Room 01.wav'].map((n,i)=>'<div class="row file"><span class="mono muted">0'+(5-i)+'</span><b>'+n+'</b><p class="push">'+(i?'14.2':'21.6')+' MB</p><span class="lime mono">✓ &nbsp; Verified</span></div>').join('')}`}
+function show(t){
+if(t!==0)linked=true;else linked=false;tab=t;$('#status').textContent=linked?'Connected':'Pairing'
+document.querySelectorAll('nav button').forEach((el,i)=>el.classList.toggle('on',i===t))
+$('section').innerHTML=[room,controls,audio,grid][t]()
+if(t===1){update();document.querySelectorAll('.dial').forEach((el,i)=>{let y,v;el.onpointerdown=e=>{y=e.clientY;v=vals[param];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))set(i,v+(y-e.clientY)/220)};el.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(i,vals[param]+(['ArrowUp','ArrowRight'].includes(e.key)?.01:-.01))}}})}}
+show(1)
+</script><div class="site" id="more"><a href="#docs-02">01 &nbsp; Pair the Macs ↗</a><a href="#docs-04">02 &nbsp; Share clips ↗</a><a href="#docs-05">03 &nbsp; Transfer audio ↗</a><a href="#docs-07">04 &nbsp; Architecture ↗</a></div>
+<div class="site" id="reader" hidden>
+<aside><label for="find">Documentation</label><input id="find" type="search" placeholder="Search 21 chapters…" autocomplete="off"><div id="toc"><a href="#docs-01">01 / Product brief</a>
+<a href="#docs-02">02 / Room</a>
+<a href="#docs-03">03 / Shared controls</a>
+<a href="#docs-04">04 / Session View</a>
+<a href="#docs-05">05 / Recorded audio</a>
+<a href="#docs-06">06 / Coverage</a>
+<a href="#docs-07">07 / System design</a>
+<a href="#docs-08">08 / Event protocol</a>
+<a href="#docs-09">09 / Checkpoints</a>
+<a href="#docs-10">10 / Trust and reliability</a>
+<a href="#docs-11">11 / Delivery plan</a>
+<a href="#docs-12">12 / Acceptance plan</a>
+<a href="#docs-13">13 / Implementation notes</a>
+<a href="#docs-14">14 / Competitive review</a>
+<a href="#docs-15">15 / Competitive review</a>
+<a href="#docs-16">16 / Acceptance matrix 1 of 4</a>
+<a href="#docs-17">17 / Acceptance matrix 2 of 4</a>
+<a href="#docs-18">18 / Acceptance matrix 3 of 4</a>
+<a href="#docs-19">19 / Acceptance matrix 4 of 4</a>
+<a href="#docs-20">20 / Architecture decision</a>
+<a href="#docs-21">21 / Release criteria</a></div><p id="empty" hidden>No matches. Try “clip” or “VST”.</p></aside>
+<div id="chapters"><article hidden id="docs-01"><small>01 / Product brief</small><h1>Two local copies, one shared revision</h1><p>Marco shapes the bass in his studio. Andrea records a vocal in another city. Each works in their own copy of Ableton Live 12, hears local playback and keeps control of their own workspace.</p>
+<h3>The working agreement</h3>
+<p>Marco starts a room from a saved project. Andrea joins with a compatible installation of Live. Either producer can initiate a supported edit. The host gives those edits a single order and publishes checkpoints. The guest has the same creative controls. Neither grants desktop access.</p>
+<h3>What follows the project</h3>
+<p>Device values, mixer settings, Session clips, MIDI notes and finished recordings are the first targets. The longer-term goal covers the entire Set, including Arrangement, automation and plug-in state. Each operation earns real-time support through a two-Mac test. Until then, a saved revision carries whatever Live can persist.</p>
+<h3>What stays personal</h3>
+<p>Window layout, selection, zoom, local audio hardware and monitoring stay on each Mac. A shared Play command is optional. Independent playback is the default. Neither screen video nor a master audio stream passes between studios.</p>
+<h3>Cost and ownership</h3>
+<p>Duetto should be open source and usable by two people without a subscription. Each person supplies Live and any licensed content. Manual connection and self-hosted services keep a free path available where the network permits. Relay bandwidth and Mac distribution can still cost money.</p>
+<blockquote>Release principle | Show exactly what matches. A working connection alone tells a musician nothing about whether the latest vocal will play.</blockquote><div class="step"><a href="#demo">← Demo</a><span>1 / 21</span><a href="#docs-02">Next →</a></div></article>
+<article hidden id="docs-02"><small>02 / Room</small><h1>Start from the same Set</h1><p>The host saves a dedicated collaboration copy, uses Collect All and Save for approved media, and reviews the file list. The guest opens a separate working directory. Existing projects stay untouched.</p>
+<a href="showcase/01-room.png"><img alt="Room concept" src="showcase/01-room.png"></a>
+<h3>Pair the two Macs</h3>
+<p>The guest redeems a single-use invitation. Both people verify the connection using a trusted channel, then approve sharing. The illustrated words stand in for the verification UI. The real flow must use a reviewed identity check before sending project data.</p>
+<h3>Check the baseline</h3>
+<p>Compare the exact Live build, edition capabilities, Set digest and sample manifest. Ask both users to confirm unresolved devices, Packs and versions. Offer a frozen or rendered copy for missing instruments. Keep edits paused until both open the same revision and the bridge verifies its supported objects.</p><div class="step"><a href="#docs-01">← Previous</a><span>2 / 21</span><a href="#docs-03">Next →</a></div></article>
+<article hidden id="docs-03"><small>03 / Shared controls</small><h1>Turn either knob</h1><p>Andrea opens Auto Filter on Bassline and raises the cutoff to 2.19 kHz. Marco sees the change on his own device. He can immediately turn it back. The two dials below illustrate the two local views.</p>
+<a href="showcase/02-controls.png"><img alt="Controls concept" src="showcase/02-controls.png"></a>
+<h3>Keep the gesture responsive</h3>
+<p>Live responds locally first. Duetto sends the latest value for each moving parameter up to 30 times per second. It sends a reliable final value after a short idle period. The remote bridge reads back the value Live accepted before showing a match.</p>
+<h3>Resolve a collision</h3>
+<p>If both people turn the same knob, the host grants a short, renewable lease to the first accepted gesture. Show the author and reconcile both displays. Separate controls remain independent. Exclude automated, mapped or read-only parameters until tests establish safe behavior.</p><div class="step"><a href="#docs-02">← Previous</a><span>3 / 21</span><a href="#docs-04">Next →</a></div></article>
+<article hidden id="docs-04"><small>04 / Session View</small><h1>Edit clips without losing a take</h1><p>Each producer navigates Live independently. Duetto’s Set view is a compact inspection panel. Select a clip to see whether its notes or media have reached the other Mac.</p>
+<a href="showcase/04-set.png"><img alt="Set concept" src="showcase/04-set.png"></a>
+<h3>MIDI editing</h3>
+<p>Start with one existing Session clip. Compare note pitch, start, duration, velocity and mute state after a short quiet period. Send a revisioned change only when every affected note can be identified. Preserve unknown note properties. Fall back to a checkpoint for unsupported expression or ambiguous duplicates.</p>
+<h3>Conflict handling</h3>
+<p>Merge disjoint note and loop edits. If both change the same field offline, preserve both versions for review. A track reorder invalidates positional addresses. Suspend affected edits until both object maps agree.</p><div class="step"><a href="#docs-03">← Previous</a><span>4 / 21</span><a href="#docs-05">Next →</a></div></article>
+<article hidden id="docs-05"><small>05 / Recorded audio</small><h1>A recording arrives in two parts</h1><p>Marco stops recording. Duetto transfers the completed WAV and the information needed to place it on Andrea’s Mac. The clip stays pending until the media and the placement both check out.</p>
+<a href="showcase/03-audio.png"><img alt="Audio concept" src="showcase/03-audio.png"></a>
+<h3>Move the original file</h3>
+<p>Wait for recording to stop and for the file to close or stabilise. Hash a staged copy, send missing chunks and check the complete SHA-256 digest. If the source changes, discard the stale manifest and start a new revision. Repeat in either direction.</p>
+<h3>Restore the musical context</h3>
+<p>Resolve track and scene IDs, then apply supported clip boundaries, loop, gain and warp settings. Read them back. If Live cannot create or reproduce that clip accurately, offer a saved Set revision with the media collected. A verified file alone earns no “clip ready” label.</p><div class="step"><a href="#docs-04">← Previous</a><span>5 / 21</span><a href="#docs-06">Next →</a></div></article>
+<article hidden id="docs-06"><small>06 / Coverage</small><h1>What “in sync” means</h1><p>Treat each row as a testable promise. This matrix describes intended behavior. No Live integration has been validated yet.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>Project area</th><th>First implementation</th><th>If it cannot be reproduced</th></tr>
+</thead><tbody>
+<tr><td>Mixer and devices</td><td>Exchange writable, observable values on mapped controls.</td><td>Flag unknown parameters. Compare after reopening a checkpoint.</td></tr>
+<tr><td>Session MIDI</td><td>Edit supported notes and clip properties on known objects.</td><td>Preserve alternate versions. Use a checkpoint for advanced data.</td></tr>
+<tr><td>Audio and samples</td><td>Transfer finalised files, then link supported Session clips.</td><td>Keep media staged and request a collected Set revision.</td></tr>
+<tr><td>Tracks and devices</td><td>Test create, delete and reorder separately. Validate both maps.</td><td>Pause structural edits and rebuild from the next baseline.</td></tr>
+<tr><td>Arrangement</td><td>Test live edits and envelopes first. Flag any save-only fallback.</td><td>Stage a revision and request a reopen when required.</td></tr>
+<tr><td>Plug-ins and Packs</td><td>Check known dependencies and exposed parameters.</td><td>Request a matching licensed install or a rendered stem.</td></tr>
+<tr><td>Transport</td><td>Offer opt-in tempo and scheduled launch tests after state sync.</td><td>Keep playback local. Never promise sample-accurate WAN timing.</td></tr>
+<tr><td>Undo and redo</td><td>Observe resulting supported changes and compare revisions.</td><td>Pause on an unknown change. Local undo histories may differ.</td></tr>
+</tbody></table></div>
+<blockquote>Matching state ≠ identical sound | Equal Set files do not guarantee identical audio. Random instruments, external hardware, missing libraries and different plug-in builds can change the result. Share a printed stem when the exact sound matters.</blockquote><div class="step"><a href="#docs-05">← Previous</a><span>6 / 21</span><a href="#docs-07">Next →</a></div></article>
+<article hidden id="docs-07"><small>07 / System design</small><h1>The host orders changes</h1><p>Both Macs run the same components. The host owns the room sequence and the last agreed revision. Each copy of Live remains its own audio engine.</p>
+<pre>
+Marco (host)                           Andrea (guest)
+Live 12 + Python bridge                Live 12 + Python bridge
+       | TCP loopback                         | TCP loopback
+Duetto (Rust service) &lt;-- WebRTC --&gt; Duetto (Rust service)
+       Connection setup via WSS or manual exchange
+</pre>
+<h3>Inside Live</h3>
+<p>Prototype a Python Control Surface with a small, versioned command set. Evaluate AbletonOSC as an adapter after checking its license and the chosen Live build. Probe read, listen, write and read-back capabilities separately. Schedule Live calls on the supported script thread. Keep network and file work outside Live.</p>
+<h3>On each Mac</h3>
+<p>Use a headless Rust engine for the journal, identity map, file staging and network. Test SwiftUI and AppKit first. Keep Tauri 2 as a candidate. Use framed loopback TCP with per-launch authentication and bounded queues. Reconcile missed changes after reconnect.</p>
+<h3>Between studios</h3>
+<p>Use WebRTC data channels with DTLS. Separate time-sensitive gestures from reliable commits and bulk traffic. Throttle files when control queues grow. A small WSS service exchanges session descriptions and ICE candidates. Offer manual exchange too. Direct paths use ICE and STUN. TURN forwards encrypted traffic when a direct route fails.</p><div class="step"><a href="#docs-06">← Previous</a><span>7 / 21</span><a href="#docs-08">Next →</a></div></article>
+<article hidden id="docs-08"><small>08 / Event protocol</small><h1>Keep both copies convergent</h1><p>A track number is a display position. An edit needs a stable target, a known baseline and a single place in the room’s history.</p>
+<pre>
+PROPOSE  epoch 7  · Andrea #84 · filter_9.freq · 2190 Hz
+COMMIT   seq 1824 · final · generation 3
+ACK      seq 1824 · Marco · applied 2190 Hz
+</pre>
+<h3>01   Resolve the target</h3>
+<p>Assign IDs at the baseline and keep a sidecar map per project. Bind IDs to runtime objects using hierarchy, device type and structural fingerprints. Names and positions alone are insufficient. After reload or duplication, require a unique match or pause. Never guess which of two identical racks should receive an edit.</p>
+<h3>02   Order and acknowledge</h3>
+<p>Each client sends a unique operation ID and a per-source counter. The host validates room epoch, permissions, object generation and range, drops repeats and assigns a monotonic commit number. Ignore late previews after a final commit. A newer gesture starts a new sequence. Quantised controls use legal steps.</p>
+<h3>03   Suppress echoes</h3>
+<p>Before writing, record the expected target, operation and value. Consume only a matching callback within tolerance and a short time window. Read back the applied value. If it differs, reconcile once and flag a persistent mismatch. Avoid treating every local callback during that interval as remote.</p>
+<h3>04   Recover gaps</h3>
+<p>Stage a snapshot at commit N, buffer later commits, then replay N+1 onward. Request missing entries on gaps. On reconnect, compare the room epoch and baseline before replay. If the journal is too old, fetch a fresh snapshot. A host failure freezes shared writes until both approve a new baseline.</p><div class="step"><a href="#docs-07">← Previous</a><span>8 / 21</span><a href="#docs-09">Next →</a></div></article>
+<article hidden id="docs-09"><small>09 / Checkpoints</small><h1>Save without overwriting a partner</h1><p>Only one person publishes a complete Set revision at a time. Either person can become that publisher. A save is a local action until both people accept the new baseline.</p>
+<h3>01   Reserve a revision</h3>
+<p>For an unsupported edit, request exclusive publishing rights first. Drain outstanding events, compare the last common commit and pause shared changes. If Andrea needs to edit Arrangement, Marco grants the turn to Andrea. The network host stays the same.</p>
+<h3>02   Capture a complete copy</h3>
+<p>The publisher saves to a new version and collects approved media. Watcher events trigger a stability check, never an automatic replacement. Package the saved .als as opaque bytes with a manifest, parent revision, commit number and dependency report. Do not patch an open Set or assume Live can hot-reload it.</p>
+<h3>03   Stage and reopen</h3>
+<p>Transfer into a fresh revision directory. Verify digests, free space and relative paths. Ask the other producer to preserve unsaved work before opening the new copy. Both confirm the same revision, rebuild object bindings and verify the tracked subset before resuming.</p>
+<h3>04   Handle divergence</h3>
+<p>If both people made unsupported changes, retain two named branches. Compare them in Live, choose a working copy and manually import the other parts or stems. No automatic .als merge. If the new Set fails, reopen the previous agreed revision and keep the failed copy for inspection.</p>
+<blockquote>Visibility limit | A Remote Script may never observe a private plug-in edit. Ask each musician to declare those changes before switching revisions. Keep “last verified checkpoint” visible beside the narrower real-time status.</blockquote><div class="step"><a href="#docs-08">← Previous</a><span>9 / 21</span><a href="#docs-10">Next →</a></div></article>
+<article hidden id="docs-10"><small>10 / Trust and reliability</small><h1>Protect the project folder</h1><p>A peer can send a large file or a request to change a device. Each Mac must decide which operations it will accept, even in a room between friends.</p>
+<h3>Admit one collaborator</h3>
+<p>Use an expiring high-entropy invite, explicit host approval and authenticated peer verification bound to the actual WebRTC fingerprints. A short room name only locates a room. Reject a third peer, invalidate invites after use and stop accepting edits immediately on revocation.</p>
+<h3>Limit file access</h3>
+<p>Accept only approved project-relative paths and file types. Reject absolute paths, traversal, links, case collisions and ambiguous Unicode names. Resolve writes inside a staging root. Check declared sizes, storage quotas and chunk bounds. Never distribute plug-in binaries or unlicensed libraries. Review any active content before opening.</p>
+<h3>Resume transfers safely</h3>
+<p>Start with 256 KiB logical chunks split into transport-sized frames. Persist a verified chunk bitmap, resume missing ranges and verify the complete file before atomic promotion on the same volume. Reuse an existing digest locally. A name collision with different bytes requires an explicit new path and a corrected clip reference.</p>
+<h3>Explain a failed connection</h3>
+<p>Show Direct, Relayed or Offline with the last acknowledged revision. If both ICE paths fail, offer a configured relay or a private network route. Never silently discard offline work. Keep local branches and ask before replacing them. Signalling sees connection metadata and a relay sees traffic volume.</p>
+<blockquote>Local diagnostics | Record operation IDs, queue depth, acknowledgement time and mismatch counts. Exclude raw audio, file paths, invitation secrets and project names from exported diagnostics by default.</blockquote><div class="step"><a href="#docs-09">← Previous</a><span>10 / 21</span><a href="#docs-11">Next →</a></div></article>
+<article hidden id="docs-11"><small>11 / Delivery plan</small><h1>Prove the smallest useful session</h1><p>Build in order of risk. Each stage ends with a repeatable demonstration. Dates depend on the results of the Live 12 capability tests.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>Stage</th><th>Work</th><th>Exit test</th></tr>
+</thead><tbody>
+<tr><td>0.0   Bridge</td><td>Pin a Live 12 build. Test one stock Auto Filter and log callbacks.</td><td>A script can read, observe, write and confirm cutoff without an echo.</td></tr>
+<tr><td>0.1   Two Macs</td><td>Pair peers, map one device, order gestures and recover drops.</td><td>Either person turns the knob inside Live. Both reach the same final value.</td></tr>
+<tr><td>0.2   Shared Set</td><td>Add mixer controls, notes in both views, identity checks and a journal.</td><td>Reorder tracks and edit concurrently without writing to a wrong target.</td></tr>
+<tr><td>0.3   Media</td><td>Add original recordings, resumable transfer and revision handoff.</td><td>Record on each Mac. Reopen offline with every required file resolved.</td></tr>
+<tr><td>1.0   macOS</td><td>Package bridge setup, recovery, diagnostics, signing and notarisation.</td><td>Complete a full two-person session on the published hardware matrix.</td></tr>
+<tr><td>1.5   Windows</td><td>Isolate paths and installer logic early. Test common VST3 builds.</td><td>Repeat acceptance tests Mac to Windows. Flag AU-only dependencies.</td></tr>
+<tr><td>Research</td><td>Close gaps in automation, plug-in coverage and transport.</td><td>Promote each operation only after a round-trip test on supported builds.</td></tr>
+</tbody></table></div>
+<h3>First engineering decision</h3>
+<p>Test the bridge before building a room service. If a stock parameter cannot be observed and written reliably, stop the real-time scope there. If audio clip insertion fails, keep original media transfer and require the checkpoint workflow for placement.</p><div class="step"><a href="#docs-10">← Previous</a><span>11 / 21</span><a href="#docs-12">Next →</a></div></article>
+<article hidden id="docs-12"><small>12 / Acceptance plan</small><h1>The two-Mac rehearsal</h1><p>Use a disposable Set with two similar tracks, one stock filter per track, one MIDI clip and a recorded vocal. Run every directional test twice, switching authors. All figures below are proposed targets.</p>
+<h3>Gesture accuracy</h3>
+<p>Run 100 gestures per direction at 40 ms simulated round-trip latency and 1% packet loss. Target p95 remote read-back below 150 ms for previews and final agreement within one second after release. Measure from sender input to returned acknowledgement on the sender’s clock. Require zero sustained echo loops.</p>
+<h3>Identity and contention</h3>
+<p>Reorder, duplicate, delete and reopen the two tracks. Move both filters at once, then touch the same filter. Require zero misdirected writes. Force a simultaneous MIDI edit and recover both variants. Check that stale packets cannot undo a later commit.</p>
+<h3>Media integrity</h3>
+<p>Record on each side. Interrupt a 100 MB transfer at 60%, resume, inject a corrupt chunk and repeat with a same-name file. Require matching full digests, correct clip placement, preserved originals and no missing media after reopening offline. Confirm that a repeated transfer sends no duplicate payload.</p>
+<h3>Loss and recovery</h3>
+<p>Disconnect the host during a save, block direct networking and try a used invitation. Verify paused writes, explicit relay status and rejected re-entry. Restore the last agreed revision. Try an unavailable plug-in and confirm that the UI reports the mismatch before editing resumes.</p>
+<blockquote>Release evidence | Keep an anonymised run log with both Live builds, macOS versions, CPU types, network conditions, timing distribution, mismatches and recovery outcome. A passing browser demo cannot certify the Live bridge.</blockquote><div class="step"><a href="#docs-11">← Previous</a><span>12 / 21</span><a href="#docs-13">Next →</a></div></article>
+<article hidden id="docs-13"><small>13 / Implementation notes</small><h1>Decisions to verify before release</h1><p>The following resources are starting points for an engineering spike. Confirm behavior against the installed Live 12 builds and record results per operating system.</p>
+<h3>Live object access</h3>
+<p><a href="https://docs.cycling74.com/apiref/lom/">Live Object Model — Cycling ’74</a> · <a href="https://github.com/ideoforms/AbletonOSC">AbletonOSC repository</a></p>
+<p>Use the object reference to shortlist operations. Test the Python bridge separately. A documented Max for Live property does not establish Python callback behavior or long-term compatibility. Review the pinned upstream license before reusing code.</p>
+<h3>Project portability</h3>
+<p><a href="https://www.ableton.com/en/live-manual/12/managing-files-and-sets/">Managing files and Sets — Ableton</a> · <a href="https://help.ableton.com/hc/en-us/articles/209775645-Collect-All-and-Save">Collect All and Save</a></p>
+<p>Test the exact files included by each collection option. Confirm external sample references and licensing. A third-party instrument may maintain its own library outside the project directory.</p>
+<h3>Transport and packaging</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8831">WebRTC data channels</a> · <a href="https://www.rfc-editor.org/rfc/rfc8445">ICE</a> · <a href="https://www.rfc-editor.org/rfc/rfc8656">TURN</a> · <a href="https://v2.tauri.app/distribute/">Tauri distribution</a></p>
+<p>Validate data-channel size limits, backpressure and relay costs on real networks. Test Apple Silicon and Intel separately before listing either as supported. Review code signing and notarisation requirements before distributing builds.</p>
+<h3>Project governance</h3>
+<p>Propose MIT for original code after dependency review. Keep project files and brand rights separate. Publish the tested compatibility matrix and a known-limitations file with each build. Duetto is an independent concept. Ableton has not endorsed this project.</p>
+<blockquote>Deliverable status | The companion interface is a local simulation with example values. The repository includes a reference sequencer. Live integration, networking, file transfer and the native UI remain proposed work.</blockquote><div class="step"><a href="#docs-12">← Previous</a><span>13 / 21</span><a href="#docs-14">Next →</a></div></article>
+<article hidden id="docs-14"><small>14 / Competitive review</small><h1>SessionCollab sets the bar</h1><p>Its product page describes concurrent editing in local copies of Live, including notes in the same clip and Arrangement automation as it is drawn. These are vendor claims. The terms explicitly acknowledge gaps in Set coverage.</p>
+<h3>What changes the product</h3>
+<p>When two people turn one control, the first person keeps it until release. A note edit and a loop change can coexist. Offline conflicts can be auditioned and resolved by keeping either version or both. Coloured outlines, names, selection and playheads show presence. The promotional video adds mouse pointers for illustration.</p>
+<h3>Plug-ins deserve a separate test</h3>
+<p>The site describes immediate VST parameter changes, with a short delay for changes inside the plug-in window. If one person lacks a VST, a computer with the instrument supplies rendered audio automatically in beta. The listener plays that local audio and can switch back when the plug-in is installed. This does not grant a licence or an editable synth. Test AU support independently.</p>
+<h3>Compatibility and cost</h3>
+<p>The published requirement is Live 12.4.17, including Lite, on Apple silicon with macOS 13+ or 64-bit Windows 10/11. Intel Macs are excluded. Joining is free. Hosting starts with a 14-day trial, then USD 9 monthly, 79 annually or 199 lifetime. Recheck the exact build and pricing before testing.</p>
+<h3>Three ways to connect</h3>
+<p>The legal terms describe online storage for access while the host is away, a host computer reached through a forwarding relay, and LAN hosting. These modes have different availability and retention. Duetto should display both who stores the Set and who can join when the host closes Live.</p>
+<p><a href="https://sessioncollab.com/">SessionCollab product and pricing</a> · <a href="https://sessioncollab.com/legal/terms/">Hosting and limits</a> · <a href="https://sessioncollab.com/legal/privacy/">Privacy</a></p><div class="step"><a href="#docs-13">← Previous</a><span>14 / 21</span><a href="#docs-15">Next →</a></div></article>
+<article hidden id="docs-15"><small>15 / Competitive review</small><h1>Compare the actual workflow</h1><p>Public guides and repository documentation reviewed on 28 December 2026. A listed feature needs a two-Mac trial before it counts as demonstrated. A missing statement means unknown.</p>
+<h3>S   SameSet  /  open beta</h3>
+<p>Live 12.2+ on Mac and Windows. The free host tier covers two collaborators in total, four hours a week and 750 MB projects. Its guide separates immediate clip edits and finished takes from save-triggered automation, fades, MPE and mappings. Mac presets can transfer after a pause. Big Sets may require a save. Grouping and reordering depend on Accessibility permission on Mac.</p>
+<p><a href="https://sameset.app/">Product and FAQ</a> · <a href="https://sameset.app/docs/together">Working together</a> · <a href="https://sameset.app/docs/join">Joining</a></p>
+<h3>M   Ableton Multiplayer  /  project documentation</h3>
+<p>Describes cursors, friend codes, rack controls, incremental rejoin and a bounce for missing instruments. Its own documentation limits undo after structural changes, cursor alignment at different zoom levels and deletion of some rack chains.</p>
+<p><a href="https://github.com/maxvolkan/ableton-multiplayer">Project README</a></p>
+<h3>P   AbletonMP  /  command-line prototype</h3>
+<p>Describes Python, loopback TCP, Rust and QUIC over LAN or VPN. Reports gaps for private plug-in state, Sampler media, rack zones and routing. Joining replaces tracks. Only test disposable copies.</p>
+<p><a href="https://github.com/phoneticalb/abletonmp">Prototype and limitations</a></p>
+<h3>C   Revision tools</h3>
+<p>Ableton Collab describes structural merge with side-by-side pattern review. Clavus adds cue comments, snapshot comparison, restore and store integrity checks. Their value here is recovery between revisions.</p>
+<p><a href="https://github.com/realairr/ableton-collab">Ableton Collab</a> · <a href="https://github.com/castle-queenside/clavus">Clavus</a></p>
+<h3>X   Adjacent workflows</h3>
+<p>Satellite exchanges audio and MIDI across DAWs. Link provides network timing. SonoBus and Muse address monitoring or remote recording. None of these pages establishes concurrent replication of the entire Live Set.</p>
+<p><a href="https://mixedinkey.com/satellite/">Satellite</a> · <a href="https://www.ableton.com/en/link/">Link</a> · <a href="https://sonobus.net/">SonoBus</a> · <a href="https://www.musesessions.co/">Muse</a></p><div class="step"><a href="#docs-14">← Previous</a><span>15 / 21</span><a href="#docs-16">Next →</a></div></article>
+<article hidden id="docs-16"><small>16 / Acceptance matrix 1 of 4</small><h1>Inside the Set</h1><p>Every row is a proposed test. SC means SessionCollab. S, M, P, C and X refer to the previous page. D marks an additional Duetto test. A source identifies inspiration, not proof of every condition in the row.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>ID / source</th><th>Required behavior</th><th>Evidence for a pass</th></tr>
+</thead><tbody>
+<tr><td>01 · SC S</td><td>Mixer and stock controls</td><td>Volume, pan, sends, mute and filter values agree after 100 edits in each direction.</td></tr>
+<tr><td>02 · SC S</td><td>Tempo, meter, groove, key, scale and scenes</td><td>Compare values and scene order after a peer joins late and saves.</td></tr>
+<tr><td>03 · SC S</td><td>Session and Arrangement clips</td><td>Create, move, split, trim, loop, rename, colour, mute and remove in both views without saving.</td></tr>
+<tr><td>04 · SC S</td><td>Same-clip editing</td><td>One person moves notes and changes velocity as the other adjusts loop bounds. Preserve both edits.</td></tr>
+<tr><td>05 · SC S</td><td>Arrangement automation and clip envelopes</td><td>Draw, edit and erase breakpoints in both views during playback. A save-only result is partial.</td></tr>
+<tr><td>06 · S D</td><td>Fades, Follow Actions, MPE and expression</td><td>Compare a reopened revision, including curve shape, probabilities and per-note expression.</td></tr>
+<tr><td>07 · SC S P</td><td>MIDI, audio, group, return and main tracks</td><td>Create applicable tracks, duplicate, group and reorder. Check sends, returns and master level.</td></tr>
+<tr><td>08 · M P</td><td>Instrument and effect chains</td><td>Insert, reorder, replace and delete devices in nested racks. Test a non-drum chain removal.</td></tr>
+<tr><td>09 · SC M P</td><td>Macros, LFOs, rack zones and variations</td><td>Audit the mapping and modulation source separately from the visible output value.</td></tr>
+<tr><td>10 · D P</td><td>Routing and sidechains</td><td>Reorder source tracks. Confirm the sidechain still points to the same source and tap point.</td></tr>
+</tbody></table></div><div class="step"><a href="#docs-15">← Previous</a><span>16 / 21</span><a href="#docs-17">Next →</a></div></article>
+<article hidden id="docs-17"><small>17 / Acceptance matrix 2 of 4</small><h1>Files, takes and sound</h1><p>Each producer must be able to close the network connection, reopen the revision and play the intended parts. An audible render and an editable instrument are distinct states.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>ID / source</th><th>Required behavior</th><th>Evidence for a pass</th></tr>
+</thead><tbody>
+<tr><td>11 · S SC</td><td>Audio capture in both directions</td><td>Stop recording into Session and Arrangement. Check the original file, bar position and clip bounds without manual export.</td></tr>
+<tr><td>12 · SC P</td><td>Drum Rack, Simpler and Sampler</td><td>Change a pad, slice and multisample. Verify every zone and original sample after reopening.</td></tr>
+<tr><td>13 · M P</td><td>Warp, gain and tuning</td><td>Compare warp mode, markers, start offsets, transpose and gain against the recording.</td></tr>
+<tr><td>14 · S M</td><td>Dependency check before opening</td><td>Detect known missing Packs, third-party devices and Max dependencies. Show unknowns explicitly.</td></tr>
+<tr><td>15 · SC S</td><td>VST3 and AU parameters</td><td>Test exposed knobs and Configure separately by format. Preserve quantisation and parameter identity.</td></tr>
+<tr><td>16 · SC S</td><td>Private preset and patch state</td><td>Change an internal LFO, wavetable and preset without moving an exposed knob. Compare after reload.</td></tr>
+<tr><td>17 · SC M</td><td>Automatic audio substitute</td><td>Remove a VST on one Mac. Transfer approved audio, including the tail. Preserve the editable source.</td></tr>
+<tr><td>18 · SC D</td><td>Restore native playback</td><td>Install the matching instrument. Validate the patch, then switch without doubled output.</td></tr>
+<tr><td>19 · M D</td><td>Resume and deduplicate media</td><td>Interrupt a 100 MB transfer. Repeat with identical bytes and a different file under the same name.</td></tr>
+<tr><td>20 · D</td><td>Take lanes and comping</td><td>Record three passes and assemble a comp. Verify active takes, cuts, fades and missing media offline.</td></tr>
+</tbody></table></div><div class="step"><a href="#docs-16">← Previous</a><span>17 / 21</span><a href="#docs-18">Next →</a></div></article>
+<article hidden id="docs-18"><small>18 / Acceptance matrix 3 of 4</small><h1>Playing and editing together</h1><p>Use independent transport and personal monitoring by default. Broadcast performance decisions only after each participant opts in. A collaborator can decline remote recording at any time.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>ID / source</th><th>Required behavior</th><th>Evidence for a pass</th></tr>
+</thead><tbody>
+<tr><td>21 · SC S</td><td>Shared Play, Stop, seek and loop</td><td>Opt in separately. Measure launch skew on both outputs. A local jump stays local after opt-out.</td></tr>
+<tr><td>22 · SC M</td><td>Record, solo, clip and scene launch</td><td>Toggle each permission independently. Never change remote inputs, arm or monitor by default.</td></tr>
+<tr><td>23 · SC S</td><td>Presence and attribution</td><td>Display names, colours, active track, selection, playhead and recording status with an edit feed.</td></tr>
+<tr><td>24 · M D</td><td>Optional cursor and follow mode</td><td>Different zoom levels and window sizes preserve musical position. Hide the pointer when uncertain.</td></tr>
+<tr><td>25 · SC S</td><td>Same-control conflict</td><td>Race two gestures. The first accepted touch holds the knob until release or timeout. No oscillation.</td></tr>
+<tr><td>26 · S M</td><td>Author-specific undo and redo</td><td>Undo Marco’s change after Andrea edits another object. Reject destructive reversals with dependencies.</td></tr>
+<tr><td>27 · SC C</td><td>Offline merge and preview</td><td>Reconnect conflicting edits. Audition A and B. Keep either or duplicate both. Restore the original.</td></tr>
+<tr><td>28 · S</td><td>Voice inside the session</td><td>Opt in, mute and switch microphones. No voice appears on the master or a recorded track.</td></tr>
+<tr><td>29 · S SC</td><td>Compact panel, badges and alerts</td><td>Collapse the panel and inspect the activity log. Live retains selection, keyboard focus and shortcuts.</td></tr>
+<tr><td>30 · C D</td><td>Comments anchored to bars</td><td>Add a cue, reply, resolve and reopen it. Track timeline movement and preserve its author.</td></tr>
+</tbody></table></div><div class="step"><a href="#docs-17">← Previous</a><span>18 / 21</span><a href="#docs-19">Next →</a></div></article>
+<article hidden id="docs-19"><small>19 / Acceptance matrix 4 of 4</small><h1>Joining, recovery and reach</h1><p>The core release targets two producers on Mac. Team, audience and cross-platform modes remain on the roadmap. Demos, partial fallbacks and untested claims must never count as a full pass.</p>
+<div class="scrolltable" tabindex="0"><table><thead>
+<tr><th>ID / source</th><th>Required behavior</th><th>Evidence for a pass</th></tr>
+</thead><tbody>
+<tr><td>31 · SC S M</td><td>Invite link, short code and trusted contacts</td><td>Approve a returning friend, expire an invitation, remove a participant and reject reuse.</td></tr>
+<tr><td>32 · SC S</td><td>Initial copy and late join</td><td>Check version, edition, permissions and storage. Open a copy with samples and replay concurrent changes.</td></tr>
+<tr><td>33 · SC P</td><td>LAN, VPN, direct internet and relay</td><td>Test each route. Show the real path. Verify that local-only mode needs no external service.</td></tr>
+<tr><td>34 · SC D</td><td>Optional persistent room</td><td>Use a self-hosted journal and file store. Join without the original host, enforce quota and test deletion.</td></tr>
+<tr><td>35 · S C</td><td>Versions, diff and rollback</td><td>Inspect changed tracks, restore a room together and keep recoverable copies of unsaved work.</td></tr>
+<tr><td>36 · S D</td><td>Reconnect, restart and failover</td><td>Disconnect during save. Resume once per edit. Confirm a new host epoch before shared writes resume.</td></tr>
+<tr><td>37 · SC S</td><td>Teams and read-only review</td><td>Add a third editor in team mode. Deny viewer writes. Offer a separate consent-based review mix without desktop access.</td></tr>
+<tr><td>38 · S SC</td><td>Installer, updates and health checks</td><td>Verify signed upgrades, bridge compatibility, permission denial, rollback and opt-in redacted diagnostics.</td></tr>
+<tr><td>39 · S X</td><td>Platform and stem exchange</td><td>Test Apple silicon, Intel and Windows independently. Import timed WAV and MIDI into a second DAW.</td></tr>
+<tr><td>40 · D</td><td>Offline rehearsal</td><td>Close the room, unplug networking and reopen each copy. Verify the approved media, renders and change report.</td></tr>
+</tbody></table></div><div class="step"><a href="#docs-18">← Previous</a><span>19 / 21</span><a href="#docs-20">Next →</a></div></article>
+<article hidden id="docs-20"><small>20 / Architecture decision</small><h1>Keep the engine independent</h1><p>Build the first two-Mac trial without a desktop framework. Select the interface after measuring how it behaves alongside Live. Rust is the proposed engine language for either interface.</p>
+<h3>Mac first  /  SwiftUI with AppKit</h3>
+<p>Use SwiftUI for rooms, dependencies, conflicts and history. Use AppKit’s nonactivating NSPanel for the floating controls. Separate the panel from the text-entry window. Test Spaces, multiple displays, full-screen Live, accessibility and shortcut routing. This path costs a separate Windows interface.</p>
+<p><a href="https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/nonactivatingpanel">Apple panel behavior</a></p>
+<h3>Cross-platform candidate  /  Tauri 2</h3>
+<p>Reuse web design and TypeScript for both desktop platforms. Tauri uses operating-system WebViews and a Rust backend. Prototype focus behavior and native integration. A focusable flag alone does not establish that Live keeps every shortcut. Do not select either candidate on assumed CPU savings.</p>
+<p><a href="https://v2.tauri.app/concept/architecture/">Tauri architecture</a> · <a href="https://v2.tauri.app/reference/javascript/api/namespacewindow/">Window API</a></p>
+<h3>The decisive experiment</h3>
+<p>Connect a Python Control Surface to a Rust service with bounded, nonblocking local messages. Start with one parameter, one clip per view and an original recording. Test the same fixture with automation, an internal plug-in patch and a rack mapping. Record which edits can be observed, written and read back without a save. Max object documentation guides the tests. Python support must be measured independently.</p>
+<p><a href="https://docs.cycling74.com/apiref/lom/track/">Track</a> · <a href="https://docs.cycling74.com/apiref/lom/clip/">Clip</a> · <a href="https://docs.cycling74.com/apiref/lom/clipslot/">ClipSlot</a></p>
+<blockquote>Decision rule | Prefer the native panel on Mac. Choose Tauri if it matches the native focus and performance tests and materially reduces Windows work. Neither framework grants deeper access to Live.</blockquote><div class="step"><a href="#docs-19">← Previous</a><span>20 / 21</span><a href="#docs-21">Next →</a></div></article>
+<article hidden id="docs-21"><small>21 / Release criteria</small><h1>Measure a real session</h1><p>All thresholds below are proposed targets. Compare Duetto against Live alone and the same two machines running the available competitors, one product at a time. Publish failures as well as successes.</p>
+<h3>A repeatable load</h3>
+<p>Document both Macs, OS and Live builds, sample rate, buffer size and audio interfaces. Use 48 kHz at 128 and 256 samples. Run a small Set and a 64-track Set with eight racks, 500 clips and a 1 GB transfer. Repeat three 30-minute trials after warm-up, then an eight-hour stability run.</p>
+<h3>Responsiveness under load</h3>
+<p>At 40 ms network round-trip and 1% packet loss, target p95 below 150 ms and p99 below 300 ms from gesture to confirmed remote read-back. Record the last-value error and queue depth. Test 120 ms round-trip and 3% loss separately. Cap transfer queues before they delay final control writes.</p>
+<h3>Audio and resource limits</h3>
+<p>Require zero additional dropouts versus a clean baseline and no stuck notes. Target less than five percentage points of added Live CPU load and less than 2% of one CPU core for an idle companion. Record resident memory, energy use and wake-ups. Investigate sustained growth. Require zero stolen shortcuts over 200 panel interactions.</p>
+<h3>A mix check before leaving</h3>
+<p>Offer a per-track report for editable, rendered, missing and unverified parts. Compare aligned offline bounces using a deterministic test Set. For random or hardware sources, audition the approved print. A stale render must be marked immediately when a dependency changes.</p>
+<blockquote>Release gate | Run the 40 checks in both directions. Count a fallback as partial. Publish measured coverage by Live build. No data loss, wrong-target write, unsafe overwrite or unreported divergence is acceptable.</blockquote><div class="step"><a href="#docs-20">← Previous</a><span>21 / 21</span><a href="#demo">Try demo →</a></div></article></div>
+</div>
+<div class="site" id="tail"><span>Duetto &nbsp;·&nbsp; Independent project proposal</span><a href="Duetto-Offline.html" download>Offline demo ↓</a></div>
+<script>
+const chapters = Array.from(document.querySelectorAll('#chapters article'));
+const entries = Array.from(document.querySelectorAll('#toc a'));
+const find = document.getElementById('find');
+function filterChapters() {
+  const q = find.value.toLowerCase().trim();
+  entries.forEach((entry,i)=>entry.hidden=!chapters[i].textContent.toLowerCase().includes(q));
+  document.getElementById('empty').hidden=entries.some(a=>!a.hidden);
+}
+find.addEventListener('input',filterChapters);
+find.addEventListener('keydown', e=>{
+  if(e.key==='Enter') entries.find(a=>!a.hidden)?.click();
+});
+function route(){
+  const target = location.hash.slice(1);
+  const i=chapters.findIndex(c=>c.id===target);
+  const doc=i>=0;
+  document.querySelectorAll('#pitch,#wrap,#more').forEach(el=>el.hidden=doc);
+  document.getElementById('reader').hidden=!doc;
+  document.getElementById('demolink').classList.toggle('active',!doc);
+  document.getElementById('doclink').classList.toggle('active',doc);
+  entries.forEach((a,n)=>a.classList.toggle('active',i===n));
+  chapters.forEach((a,n)=>a.hidden=n!==i);
+  document.title=doc?'Duetto · '+chapters[i].querySelector('h1').innerText:'Duetto · One Live Set. Two studios.';
+  if(doc){find.value='';filterChapters();$('#toc').scrollTop=Math.max(0,entries[i].offsetTop-100)}
+  fit();window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body></html>
