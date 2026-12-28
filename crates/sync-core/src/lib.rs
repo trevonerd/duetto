@@ -104,6 +104,10 @@ impl Room {
     pub fn seq(&self) -> u64 {
         self.seq
     }
+    /// High-water counter including valid but contested attempts.
+    pub fn counter(&self, author: Peer) -> u64 {
+        self.seen[author as usize]
+    }
     /// Use one reliable ordered stream per peer. Peer and time come from the
     /// trusted host, never from a proposal. A valid but contested attempt
     /// consumes its counter so it cannot be replayed after lease expiry.

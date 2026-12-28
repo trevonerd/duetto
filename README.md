@@ -10,6 +10,14 @@ Duetto explores how two producers can edit the same Ableton Live 12 project from
 
 ![Two simulated Auto Filter controls on Marco and Andrea's Macs](showcase/02-controls.png)
 
+## Parameter Lab 0.1.0 · development branch
+
+The first native slice shares one live parameter. Start a room from the SwiftUI panel, join through a trusted loopback endpoint and compare acknowledged values. The optional Live 12 Control Surface connects the selected Auto Filter cutoff in a disposable Set. It applies the current room value immediately when enabled.
+
+**[Mac quick start](docs/QUICKSTART.md) · [Hardware procedure](docs/LIVE_PROBE.md) · [Build requirements](docs/DEPENDENCIES.md) · [CI builds](https://github.com/trevonerd/duetto/actions/workflows/check.yml?query=branch%3Afeature%2Ffirst-session)**
+
+Use two local panels first. For separate Macs this preview requires your own trusted SSH tunnel. Do not expose the port. No persistent rooms, automatic pairing over the internet, project distribution, clip replication or audio transfer are implemented yet. The Live integration requires hardware validation. Stop and use an isolated test Set if you have unsaved work.
+
 ## Try the concept
 
 1. Drag either dial vertically, then change the parameter. Both views reflect your edits.
@@ -22,11 +30,11 @@ Duetto explores how two producers can edit the same Ableton Live 12 project from
 | Component | Status |
 | --- | --- |
 | Browser demo | Interactive simulation on one device. No network connection between users, Live integration, microphone or playback. |
-| Rust prototype | In-memory ordering, first-touch leases, duplicate rejection and object generation checks. |
-| Python prototype | Message validation, media path checks and a mock-tested parameter helper. |
-| Native app | Planned. Requires a Control Surface, authenticated session, media transfer and two-Mac tests. |
+| Rust host | Local TCP server, two roles, bounded frames, leases, sequence numbers and room snapshots. |
+| Python Control Surface | Explicit Auto Filter binding, opt-in file, listener, remote application and read-back. Verified with test doubles. |
+| macOS app | SwiftUI developer build for Intel and Apple silicon with a bundled Rust helper. Ad-hoc signature only. |
 
-Version 0.3 is the product proposal. The crate has its own version. No production binary is available. Do not copy this repository into Live.
+Version 0.3 is the product proposal. The crate has its own version. The native build is experimental. Only install the designated Remote Scripts folder into a disposable Live setup.
 
 ## Engineering map
 
@@ -37,11 +45,13 @@ Version 0.3 is the product proposal. The crate has its own version. No productio
 
 ## Run locally
 
-Install Git, Python 3.11+ and rustup. On Mac install Apple command line tools. From the project root run the following. First toolchain setup needs connectivity. The core currently has no third-party dependencies.
+Install Git, Python 3.11+ and rustup. On Mac install Apple command line tools. From the project root run the following. First toolchain setup needs connectivity. The pure core has no third-party dependencies. The host uses pinned serde and serde_json packages.
 
 ```sh
 rustup toolchain install 1.90.0 --profile minimal --component rustfmt,clippy
+cargo fetch --locked
 python3 scripts/check.py
+python3 scripts/rehearsal.py
 cargo test --release --workspace --locked --offline
 cargo run --release --locked --offline -p duetto-core --example bench
 ```
@@ -50,6 +60,6 @@ On Windows use Python 3 via the py launcher if required. The core benchmark excl
 
 ## Distribution
 
-Keep the repository private. No open-source licence has been granted yet. Review ownership, dependencies and the brand before a public release. The product is independent of Ableton. The design includes concepts learned from vendor materials. No competitor code, third-party recording or plug-in is included.
+This repository is public. Do not commit credentials, private Sets or media. No open-source licence has been granted yet. Review ownership, dependencies and the brand before a public release. The product is independent of Ableton. The design includes concepts learned from vendor materials. No competitor code, third-party recording or plug-in is included.
 
 For a new handoff from a clean Git checkout, review tracked files, run the checks, commit and execute `python3 scripts/package.py`. The output is dist/Duetto-Engineering.zip. Inspect the inventory before sending it. The packaging check includes a limited secret-pattern scan and is not a full security audit.
