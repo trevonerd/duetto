@@ -1,6 +1,6 @@
 # Developer build dependencies
 
-The SwiftUI app uses Apple's Foundation, AppKit, SwiftUI Network, Security and CryptoKit frameworks. Remote mode uses a separately installed Tailscale VPN on each Mac. Tailscale is not bundled. Its Swift package has no external package dependencies. Live supplies its own Python interpreter and _Framework module. No Ableton binary or sample is bundled.
+The SwiftUI app uses Apple's Foundation, AppKit, SwiftUI, Network, Security and CryptoKit frameworks. Remote mode uses a separately installed Tailscale VPN on each Mac. Tailscale is not bundled. Duetto’s Swift package has no external package dependencies. Live supplies its own Python interpreter and _Framework module. No Ableton binary or sample is bundled.
 
 Cargo.lock fixes the Rust dependency graph. serde and serde_json provide typed JSON handling. Review transitive updates, including proc-macro dependencies, before changing the lock. The packaging script collects upstream licence notices for all registry dependencies in the licenses directory. Retain these with a redistributed test build. The output is a developer preview with no claim of endorsement by Ableton or Apple.
 

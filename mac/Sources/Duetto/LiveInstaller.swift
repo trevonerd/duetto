@@ -39,7 +39,15 @@ enum LiveInstaller {
         guard url.isFileURL, url.path.hasPrefix("/") else { throw failure }
         var fd = open("/", directoryFlags)
         guard fd >= 0 else { throw failure }
-        for part in url.pathComponents.dropFirst() {
+        // Foundation can shorten /private/var to /var even after resolving
+        // symlinks. Spell Apple's fixed aliases out without following any link.
+        var parts = url.pathComponents.dropFirst().map { $0 }
+        if parts.first == "var" || parts.first == "tmp" { parts.insert("private", at: 0) }
+        for part in parts {
+            guard part != "..", part != ".", !part.contains("/") else {
+                close(fd)
+                throw failure
+            }
             let child = openat(fd, part, directoryFlags)
             close(fd)
             guard child >= 0 else { throw failure }
