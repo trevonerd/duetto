@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 TARGETS = ("aarch64-apple-darwin", "x86_64-apple-darwin")
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def run(*cmd):
@@ -70,13 +70,18 @@ def build():
             "CFBundleIdentifier": "io.github.trevonerd.duetto.dev",
             "CFBundleExecutable": "Duetto", "CFBundleName": "Duetto",
             "CFBundleDisplayName": "Duetto", "CFBundleShortVersionString": VERSION,
-            "CFBundleVersion": "1", "CFBundlePackageType": "APPL",
+            "CFBundleVersion": "2", "CFBundlePackageType": "APPL",
             "CFBundleIconFile": "Duetto", "LSMinimumSystemVersion": "13.0",
+            "NSLocalNetworkUsageDescription": "Connect two Duetto panels through your private network.",
             "NSHighResolutionCapable": True, "NSPrincipalClass": "NSApplication",
         }
         (contents / "Info.plist").write_bytes(plistlib.dumps(info))
         icon(temp, resources)
         universal(temp, binaries)
+        bundled = resources / "Remote Scripts" / "Duetto"
+        bundled.mkdir(parents=True)
+        for name in ("__init__.py", "session.py", "binding.py", "wire.py"):
+            shutil.copyfile(ROOT / "bridge" / "Duetto" / name, bundled / name)
         run("codesign", "--force", "--sign", "-", binaries / "duetto-host")
         run("codesign", "--force", "--sign", "-", app)
         run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)

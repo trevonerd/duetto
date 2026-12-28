@@ -21,6 +21,8 @@ final class Session: ObservableObject {
     private var host: LocalHost?
     private var token = ""
     private var invitation = ""
+    private let tunnel = RoomTunnel()
+    @Published private(set) var vpnAddress: String?
     private var expectedEpoch: UInt64?
     private var counter: UInt64 = 0
     private var touch: UInt64?
@@ -44,27 +46,39 @@ final class Session: ObservableObject {
         return label + " connected"
     }
 
-    func startHosting() {
+    func startHosting(remoteIP: String? = nil, helperURL: URL? = nil) {
         guard status == .offline else { return }
         let id = sessionID
         role = .host
         status = .connecting
         notice = ""
         token = Wire.token()
-        invitation = Wire.token()
+        let secret = Wire.token()
+        vpnAddress = remoteIP
+        let guest = remoteIP == nil ? secret : RemoteInvite.credential(secret)
+        invitation = guest
         let epoch = UInt64.random(in: 1..<(1 << 52))
         expectedEpoch = epoch
         let child = LocalHost()
         host = child
         scheduleWatchdog()
         do {
-            try child.start(.init(host: token, guest: invitation, epoch: epoch), onReady: { [weak self] port in
+            try child.start(.init(host: token, guest: guest, epoch: epoch), helperURL: helperURL, onReady: { [weak self] port in
                 guard let self, self.sessionID == id else { return }
                 guard let port, port > 0 else {
                     self.stop("The room could not start. Check the bundled host.")
                     return
                 }
-                self.connect(port)
+                guard let ip = remoteIP else { self.connect(port); return }
+                self.openTunnel(.host(rustPort: port), ip, secret) { [weak self] exposed in
+                    guard let self else { return }
+                    guard let invite = RemoteInvite(host: ip, port: exposed, secret: secret) else {
+                        self.stop("Could not create an invitation. Reconnect Tailscale.")
+                        return
+                    }
+                    self.invitation = invite.code
+                    self.connect(port)
+                }
             }, onExit: { [weak self] in
                 guard let self, self.sessionID == id else { return }
                 self.stop("The room host stopped.")
@@ -72,6 +86,37 @@ final class Session: ObservableObject {
         } catch {
             stop("Could not start duetto-host. Check that the signed helper is beside Duetto.")
         }
+    }
+
+    private func openTunnel(_ direction: RoomTunnel.Direction, _ ip: String, _ key: String,
+                            ready: @escaping (UInt16) -> Void) {
+        let id = sessionID
+        let failure = { [weak self] in
+            guard let self, self.sessionID == id else { return }
+            self.stop("Could not open the private tunnel. Check Tailscale and your firewall.")
+        }
+        do {
+            try tunnel.start(direction, localIP: ip, secret: key, onReady: { [weak self] port in
+                guard self?.sessionID == id else { return }
+                ready(port)
+            }, onFailure: failure)
+        } catch { failure() }
+    }
+
+    func joinRemote(_ invitation: RemoteInvite, localIP: String) {
+        guard status == .offline, PrivateNetwork.valid(localIP) else { return }
+        guard localIP != invitation.host else {
+            notice = "This invitation belongs to this Mac. Paste it on the other Mac."
+            return
+        }
+        role = .guest
+        notice = ""
+        status = .connecting
+        vpnAddress = localIP
+        token = RemoteInvite.credential(invitation.secret)
+        scheduleWatchdog()
+        openTunnel(.guest(host: invitation.host, port: invitation.port),
+                   localIP, invitation.secret) { [weak self] port in self?.connect(port) }
     }
 
     func join(port: UInt16, token: String) {
@@ -89,11 +134,11 @@ final class Session: ObservableObject {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         guard pasteboard.setString(invitation, forType: .string) else {
-            notice = "Could not copy the guest token."
+            notice = "Could not copy the invitation."
             return
         }
         let change = pasteboard.changeCount
-        notice = "Guest token copied. Send it privately. Clipboard clears in 60 seconds."
+        notice = "Invitation copied. Send it privately. Clipboard clears in 60 seconds."
         DispatchQueue.main.asyncAfter(deadline: .now()+60) {
             if NSPasteboard.general.changeCount == change { NSPasteboard.general.clearContents() }
         }
@@ -126,6 +171,8 @@ final class Session: ObservableObject {
         watchdog = nil
         endpoint?.cancel()
         endpoint = nil
+        tunnel.stop()
+        vpnAddress = nil
         host?.stop()
         host = nil
         status = .offline
@@ -181,6 +228,10 @@ final class Session: ObservableObject {
         let id = sessionID
         let check = DispatchWorkItem { [weak self] in
             guard let self, self.sessionID == id else { return }
+            if let ip = self.vpnAddress, PrivateNetwork.address() != ip {
+                self.stop("Private network changed. Reconnect Tailscale and start again.")
+                return
+            }
             if ProcessInfo.processInfo.systemUptime - self.lastMessage >= 12 {
                 self.stop("No room response. Check the token and local tunnel.")
                 return
@@ -215,7 +266,7 @@ final class Session: ObservableObject {
             DispatchQueue.main.async {
                 guard let self, let socket, self.endpoint === socket else { return }
                 guard error == nil, let data, data.count == count else {
-                    self.stop("Room disconnected. Check the token and whether this role is already taken.")
+                    self.stop("Disconnected. Check the invite, shared network access and whether the room is full.")
                     return
                 }
                 do {

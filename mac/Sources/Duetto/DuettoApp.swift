@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 private enum Ink {
@@ -50,6 +51,10 @@ struct DuettoApp: App {
 private struct Panel: View {
     @ObservedObject var session: Session
     @State private var join = false
+    @State private var remote = true
+    @State private var vpn = PrivateNetwork.address()
+    @State private var inviteText = ""
+    private let refresh = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
     @State private var port = ""
     @State private var token = ""
     @State private var confirmProbe = false
@@ -64,7 +69,7 @@ private struct Panel: View {
                 Brand()
                 Spacer()
                 if session.status == .online {
-                    Text(session.role.name + "  /  " + String(session.port))
+                    Text(session.role.name + "  /  " + (session.vpnAddress == nil ? String(session.port) : "Private VPN"))
                         .font(.system(.body, design: .monospaced))
                     Button(session.role == .host ? "End room" : "Leave") { session.stop() }
                 } else {
@@ -78,7 +83,7 @@ private struct Panel: View {
             } else if session.status == .connecting {
                 HStack {
                     ProgressView().controlSize(.small)
-                    Text("Connecting to the local endpoint…")
+                    Text(remote ? "Connecting to the private room…" : "Connecting locally…")
                     Spacer()
                     Button("Cancel") { session.stop() }
                 }.frame(height: 154)
@@ -90,7 +95,8 @@ private struct Panel: View {
             }
             Divider()
             HStack {
-                Text("Single control  ·  No project or audio transfer")
+                LiveInstallButton()
+                Text("One parameter only")
                     .font(.callout).foregroundColor(Ink.muted)
                 Spacer()
                 Button("Setup help") { guide = true }.buttonStyle(.link)
@@ -102,6 +108,9 @@ private struct Panel: View {
         .background(Ink.base.ignoresSafeArea())
         .tint(Ink.lime)
         .preferredColorScheme(.dark)
+        .onReceive(refresh) { _ in
+            if session.status == .offline { vpn = PrivateNetwork.address() }
+        }
         .sheet(isPresented: $guide) { help }
         .alert("Allow remote filter changes?", isPresented: $confirmProbe) {
             Button("Cancel", role: .cancel) {}
@@ -114,13 +123,54 @@ private struct Panel: View {
     private var setup: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text("One dial. Two studios.").font(.system(size: 34, weight: .bold)).tracking(-1)
-            Text("Explore a shared parameter in two panels, then connect a test Auto Filter in Live 12.")
-                .font(.title3).foregroundColor(Ink.muted).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Picker("Connection", selection: $remote) {
+                    Text("Remote · Tailscale").tag(true)
+                    Text("Local / SSH").tag(false)
+                }.labelsHidden().frame(width: 184)
+                Spacer()
+                if remote {
+                    Circle().fill(vpn == nil ? Color.orange : Ink.lime).frame(width: 7, height: 7)
+                    Text(vpn ?? "VPN not detected").monospacedDigit()
+                }
+            }
+            if remote {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text("Connect both Macs to Tailscale. Share the host Mac once with your guest. Check the VPN address above in Tailscale.")
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 18) {
+                        Link("Get Tailscale ↗", destination: URL(string: "https://tailscale.com/download/mac")!)
+                        Link("Share host Mac ↗", destination: URL(string: "https://login.tailscale.com/admin/machines")!)
+                        Spacer()
+                        Button("Refresh") { vpn = PrivateNetwork.address() }
+                    }
+                }.padding(14).background(Ink.card, in: RoundedRectangle(cornerRadius: 10))
+            }
             Picker("Room", selection: $join) {
                 Text("Host").tag(false)
                 Text("Join").tag(true)
             }.labelsHidden().pickerStyle(.segmented)
-            if join {
+            if remote && join {
+                SecureField("Private Duetto invitation", text: $inviteText)
+                    .accessibilityLabel("Paste your host’s Duetto invitation")
+                if !inviteText.isEmpty && RemoteInvite(inviteText) == nil {
+                    Text("Paste the full invitation beginning with duetto1:").foregroundColor(.orange)
+                }
+                Button("Join room") {
+                    if let vpn, let invite = RemoteInvite(inviteText) {
+                        session.joinRemote(invite, localIP: vpn)
+                        inviteText = ""
+                    }
+                }
+                .disabled(vpn == nil || RemoteInvite(inviteText) == nil)
+                .buttonStyle(.borderedProminent).controlSize(.large)
+            } else if remote {
+                Text("Start a room and send one private invitation to your guest.")
+                    .foregroundColor(Ink.muted)
+                Button("Start remote room") {
+                    if let vpn { session.startHosting(remoteIP: vpn) }
+                }.disabled(vpn == nil).buttonStyle(.borderedProminent).controlSize(.large)
+            } else if join {
                 Text("Use a trusted local endpoint or your own SSH tunnel.")
                 TextField("Local port", text: $port).accessibilityLabel("Local TCP port")
                 SecureField("Guest token", text: $token).accessibilityLabel("Guest token")
@@ -149,7 +199,7 @@ private struct Panel: View {
                 Text("Auto Filter").font(.system(size: 26, weight: .bold))
                 Spacer()
                 if session.role == .host {
-                    Button("Copy guest token") { session.copyInvite() }
+                    Button(session.vpnAddress == nil ? "Copy guest token" : "Copy invitation") { session.copyInvite() }
                 }
             }
             HStack(spacing: 10) {
@@ -195,8 +245,8 @@ private struct Panel: View {
     private var help: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Test a shared cutoff").font(.title.bold())
-            Text("1. Host a room. Send its port and token privately. Only one guest panel can connect.")
-            Text("2. On another Mac, first forward a local TCP port to the host’s loopback port using a trusted SSH connection. Join with the forwarded local port and guest token. Never expose the room port on the internet.")
+            Text("1. Install Tailscale on both Macs. In Machines, share only the host Mac with your collaborator. Accept the share and leave incoming connections enabled on the host. Check the displayed IP matches Tailscale.")
+            Text("2. Host → Start remote room → Copy invitation. Send privately. On the other Mac choose Join, paste it and join. Try dragging the dial in both directions. For Live, first quit Live and click Install Live script… on both Macs.")
             Text("3. With the Duetto Control Surface installed, create a disposable Set. Use a uniquely named MIDI or audio track called DUETTO PROBE with one top-level stock Auto Filter. Select that track and device. Leave Frequency unautomated, unmapped and unmodulated. Stop recording.")
             Text("4. Enable the probe on each panel. The cutoff takes the room value. Edit in Live while its probe is connected. A panel confirmation only verifies the panel value.")
             Text("5. Disable the probe and leave the room before closing Live. Ending a hosted room disconnects both sides.")
